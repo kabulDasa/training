@@ -19,7 +19,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | chestfly | 5 | 12 | 2 |
 | tricepext | 12.5 | 20 | 2 |
 | squat | 115 | 3 |  |
-| frontsquat | 32.5 | 20 | 2 |
+| frontsquat | 35 | 20 | 2 |
 | pullhold | 1.25 | 3 | 3 |
 | latprayer | 10 | 10 | 2 |
 | invertedrowboth | 45 | 6 | 2 |
@@ -249,6 +249,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-11-26T11:26:49.772Z | Dumbbell Row | 2 × 8 @ 22.5 kg | normal |  | 360 | 22.5 kg, 8 reps, 2 sets |
 | 2026-11-26T11:26:49.772Z | Bicep Curl | 2 × 17 @ 10 kg | normal |  | 340 | 10 kg, 17 reps, 2 sets |
 | 2026-11-26T11:26:49.772Z | Face Pull | 2 × 10 @ 10 kg | once |  | 200 | 10 kg, 10 reps, 2 sets |
+| 2026-11-29T11:52:36.545Z | Front Squat | 2 × 20 @ 32.5 kg | normal | 32.5 | 1300 | 32.5 kg, 20 reps, 2 sets |
 
 ## Bodyweight
 
