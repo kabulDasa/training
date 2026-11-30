@@ -9,15 +9,15 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | Key | Weight (kg) | Reps | Sets |
 |---|---|---|---|
 | pullup | 25 | 3 |  |
-| latpulldown | 12.5 | 20 | 2 |
+| latpulldown | 10 | 10 | 2 |
 | invertedrow | 22.5 | 9 | 2 |
-| bicepcurl | 10 | 18 | 2 |
+| bicepcurl | 7.5 | 10 | 2 |
 | facepull | 10 | 10 | 2 |
-| dip | 27.5 | 3 |  |
+| dip | 25 | 3 |  |
 | ohp | 50 | 3 | 3 |
 | shoulderfly | 12.5 | 11 | 2 |
 | chestfly | 5 | 12 | 2 |
-| tricepext | 12.5 | 20 | 2 |
+| tricepext | 10 | 10 | 2 |
 | squat | 115 | 3 |  |
 | frontsquat | 35 | 20 | 2 |
 | pullhold | 1.25 | 3 | 3 |
