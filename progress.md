@@ -28,7 +28,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | shoulderflysingle | 6.25 | 12 | 2 |
 | chestflyboth | 10 | 9 | 2 |
 | tricepextsingle | 6.25 | 18 | 2 |
-| frontsquatsingle | 17.5 | 10 | 2 |
+| frontsquatsingle | 18.75 | 10 | 2 |
 
 ## Session log
 
@@ -255,6 +255,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-11-30T10:06:04.210Z | Shoulder Fly (single arm) | 2 × 12 @ 6.25 kg | hold |  | 150 | 6.25 kg, 12 reps, 2 sets |
 | 2026-11-30T10:06:04.210Z | Chest Fly | 2 × 12 @ 5 kg | hold |  | 120 | 5 kg, 12 reps, 2 sets |
 | 2026-12-01T10:20:54.218Z | Pull-Up Hold | 3 × 3 @ +1.25 kg | normal | 1.25 | 11.25 | 1.25 kg, 3 reps, 3 sets |
+| 2026-12-03T10:37:49.075Z | Lunge / Split Squat | 2 × 10 @ 17.5 kg | normal |  | 350 | 17.5 kg, 10 reps, 2 sets |
 
 ## Bodyweight
 
