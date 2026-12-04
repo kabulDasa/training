@@ -10,7 +10,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 |---|---|---|---|
 | pullup | 25 | 3 |  |
 | latpulldown | 10 | 10 | 2 |
-| invertedrow | 22.5 | 9 | 2 |
+| invertedrow | 22.5 | 10 | 2 |
 | bicepcurl | 7.5 | 10 | 2 |
 | facepull | 10 | 10 | 2 |
 | dip | 25 | 3 |  |
@@ -256,6 +256,10 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-11-30T10:06:04.210Z | Chest Fly | 2 × 12 @ 5 kg | hold |  | 120 | 5 kg, 12 reps, 2 sets |
 | 2026-12-01T10:20:54.218Z | Pull-Up Hold | 3 × 3 @ +1.25 kg | normal | 1.25 | 11.25 | 1.25 kg, 3 reps, 3 sets |
 | 2026-12-03T10:37:49.075Z | Lunge / Split Squat | 2 × 10 @ 17.5 kg | normal |  | 350 | 17.5 kg, 10 reps, 2 sets |
+| 2026-12-04T08:02:59.900Z | Dip | 3 reps top @ +25 kg, 1×3 backoff @ +21.25 kg | hold | 25 | 63.75 | 25 kg, 3 reps |
+| 2026-12-04T08:02:59.902Z | Pull-up | 3 reps top @ +25 kg, 1×3 backoff @ +21.25 kg | hold | 25 | 63.75 | 25 kg, 3 reps |
+| 2026-12-04T08:02:59.902Z | Tricep Extension | 2 × 10 @ 10 kg | once |  | 200 | 10 kg, 10 reps, 2 sets |
+| 2026-12-04T08:02:59.902Z | Dumbbell Row | 2 × 9 @ 22.5 kg | normal |  | 405 | 22.5 kg, 9 reps, 2 sets |
 
 ## Bodyweight
 
