@@ -12,9 +12,9 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | latpulldown | 10 | 10 | 2 |
 | invertedrow | 22.5 | 10 | 2 |
 | bicepcurl | 7.5 | 10 | 2 |
-| facepull | 10 | 10 | 2 |
+| facepull | 10 | 11 | 2 |
 | dip | 25 | 3 |  |
-| ohp | 50 | 3 | 3 |
+| ohp | 50 | 4 | 3 |
 | shoulderfly | 12.5 | 11 | 2 |
 | chestfly | 5 | 12 | 2 |
 | tricepext | 10 | 10 | 2 |
@@ -260,6 +260,10 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-04T08:02:59.902Z | Pull-up | 3 reps top @ +25 kg, 1×3 backoff @ +21.25 kg | hold | 25 | 63.75 | 25 kg, 3 reps |
 | 2026-12-04T08:02:59.902Z | Tricep Extension | 2 × 10 @ 10 kg | once |  | 200 | 10 kg, 10 reps, 2 sets |
 | 2026-12-04T08:02:59.902Z | Dumbbell Row | 2 × 9 @ 22.5 kg | normal |  | 405 | 22.5 kg, 9 reps, 2 sets |
+| 2026-12-07T09:33:25.258Z | OHP | 3 × 3 @ 50 kg | normal | 50 | 450 | 50 kg, 3 reps, 3 sets |
+| 2026-12-07T09:33:25.259Z | Shoulder Fly (single arm) | 2 × 12 @ 6.25 kg | once |  | 150 | 6.25 kg, 12 reps, 2 sets |
+| 2026-12-07T09:33:25.259Z | Chest Fly | 2 × 12 @ 5 kg | once |  | 120 | 5 kg, 12 reps, 2 sets |
+| 2026-12-07T09:33:25.259Z | Face Pull | 2 × 10 @ 10 kg | normal |  | 200 | 10 kg, 10 reps, 2 sets |
 
 ## Bodyweight
 
