@@ -20,8 +20,8 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | tricepext | 10 | 10 | 2 |
 | squat | 115 | 3 |  |
 | frontsquat | 35 | 20 | 2 |
-| pullhold | 2.5 | 3 | 3 |
-| latprayer | 10 | 10 | 2 |
+| pullhold | 3.75 | 3 | 3 |
+| latprayer | 10 | 11 | 2 |
 | invertedrowboth | 45 | 6 | 2 |
 | latpulldownboth | 25 | 19 | 2 |
 | bicepcurlboth | 25 | 16 | 2 |
@@ -264,6 +264,10 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-07T09:33:25.259Z | Shoulder Fly (single arm) | 2 × 12 @ 6.25 kg | once |  | 150 | 6.25 kg, 12 reps, 2 sets |
 | 2026-12-07T09:33:25.259Z | Chest Fly | 2 × 12 @ 5 kg | once |  | 120 | 5 kg, 12 reps, 2 sets |
 | 2026-12-07T09:33:25.259Z | Face Pull | 2 × 10 @ 10 kg | normal |  | 200 | 10 kg, 10 reps, 2 sets |
+| 2026-12-10T10:21:04.070Z | Bicep Curl | 2 × 10 @ 7.5 kg | once |  | 150 | 7.5 kg, 10 reps, 2 sets |
+| 2026-12-10T10:21:04.070Z | Pull-Up Hold | 3 × 3 @ +2.5 kg | normal | 2.5 | 22.5 | 2.5 kg, 3 reps, 3 sets |
+| 2026-12-10T10:21:04.070Z | Lat Pulldown (both arms) | 2 × 19 @ 25 kg | once |  | 950 | 25 kg, 19 reps, 2 sets |
+| 2026-12-10T10:21:04.070Z | Lat Prayer | 2 × 10 @ 10 kg | normal |  | 200 | 10 kg, 10 reps, 2 sets |
 
 ## Bodyweight
 
