@@ -18,7 +18,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | shoulderfly | 12.5 | 11 | 2 |
 | chestfly | 5 | 12 | 2 |
 | tricepext | 10 | 10 | 2 |
-| squat | 115 | 3 |  |
+| squat | 117.5 | 3 |  |
 | frontsquat | 35 | 20 | 2 |
 | pullhold | 3.75 | 3 | 3 |
 | latprayer | 10 | 11 | 2 |
@@ -268,6 +268,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-10T10:21:04.070Z | Pull-Up Hold | 3 × 3 @ +2.5 kg | normal | 2.5 | 22.5 | 2.5 kg, 3 reps, 3 sets |
 | 2026-12-10T10:21:04.070Z | Lat Pulldown (both arms) | 2 × 19 @ 25 kg | once |  | 950 | 25 kg, 19 reps, 2 sets |
 | 2026-12-10T10:21:04.070Z | Lat Prayer | 2 × 10 @ 10 kg | normal |  | 200 | 10 kg, 10 reps, 2 sets |
+| 2026-12-11T12:10:48.369Z | Squat | 3 reps top @ 115 kg, 2×5 backoff @ 92.5 kg | normal | 115 | 925 | 115 kg, 3 reps |
 
 ## Bodyweight
 
