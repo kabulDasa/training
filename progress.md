@@ -10,16 +10,16 @@ pull the `data` branch first; the page will ask to reload if it was open.
 |---|---|---|---|
 | pullup | 25 | 3 |  |
 | latpulldown | 10 | 10 | 2 |
-| invertedrow | 22.5 | 10 | 2 |
+| invertedrow | 22.5 | 11 | 2 |
 | bicepcurl | 7.5 | 10 | 2 |
 | facepull | 10 | 11 | 2 |
 | dip | 25 | 3 |  |
 | ohp | 50 | 4 | 3 |
 | shoulderfly | 12.5 | 11 | 2 |
 | chestfly | 5 | 12 | 2 |
-| tricepext | 10 | 10 | 2 |
+| tricepext | 10 | 11 | 2 |
 | squat | 117.5 | 3 |  |
-| frontsquat | 35 | 20 | 2 |
+| frontsquat | 37.5 | 20 | 2 |
 | pullhold | 3.75 | 3 | 3 |
 | latprayer | 10 | 11 | 2 |
 | invertedrowboth | 45 | 6 | 2 |
@@ -269,6 +269,9 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-10T10:21:04.070Z | Lat Pulldown (both arms) | 2 × 19 @ 25 kg | once |  | 950 | 25 kg, 19 reps, 2 sets |
 | 2026-12-10T10:21:04.070Z | Lat Prayer | 2 × 10 @ 10 kg | normal |  | 200 | 10 kg, 10 reps, 2 sets |
 | 2026-12-11T12:10:48.369Z | Squat | 3 reps top @ 115 kg, 2×5 backoff @ 92.5 kg | normal | 115 | 925 | 115 kg, 3 reps |
+| 2026-12-13T12:36:26.486Z | Front Squat | 2 × 20 @ 35 kg | normal | 35 | 1400 | 35 kg, 20 reps, 2 sets |
+| 2026-12-13T12:36:26.486Z | Dumbbell Row | 2 × 10 @ 22.5 kg | normal |  | 450 | 22.5 kg, 10 reps, 2 sets |
+| 2026-12-13T12:36:26.486Z | Tricep Extension | 2 × 10 @ 10 kg | normal |  | 200 | 10 kg, 10 reps, 2 sets |
 
 ## Bodyweight
 
