@@ -8,13 +8,13 @@ pull the `data` branch first; the page will ask to reload if it was open.
 
 | Key | Weight (kg) | Reps | Sets |
 |---|---|---|---|
-| pullup | 25 | 3 |  |
+| pullup | 26.25 | 3 |  |
 | latpulldown | 10 | 10 | 2 |
 | invertedrow | 22.5 | 11 | 2 |
 | bicepcurl | 7.5 | 10 | 2 |
 | facepull | 10 | 11 | 2 |
 | dip | 25 | 3 |  |
-| ohp | 50 | 4 | 3 |
+| ohp | 50 | 5 | 3 |
 | shoulderfly | 12.5 | 11 | 2 |
 | chestfly | 5 | 12 | 2 |
 | tricepext | 10 | 11 | 2 |
@@ -272,6 +272,9 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-13T12:36:26.486Z | Front Squat | 2 × 20 @ 35 kg | normal | 35 | 1400 | 35 kg, 20 reps, 2 sets |
 | 2026-12-13T12:36:26.486Z | Dumbbell Row | 2 × 10 @ 22.5 kg | normal |  | 450 | 22.5 kg, 10 reps, 2 sets |
 | 2026-12-13T12:36:26.486Z | Tricep Extension | 2 × 10 @ 10 kg | normal |  | 200 | 10 kg, 10 reps, 2 sets |
+| 2026-12-15T09:53:08.597Z | Pull-up | 3 reps top @ +25 kg, 2×3 backoff @ +21.25 kg | normal | 25 | 127.5 | 25 kg, 3 reps |
+| 2026-12-15T09:53:08.597Z | OHP | 3 × 4 @ 50 kg | normal | 50 | 600 | 50 kg, 4 reps, 3 sets |
+| 2026-12-15T09:53:08.597Z | Face Pull | 2 × 11 @ 10 kg | once |  | 220 | 10 kg, 11 reps, 2 sets |
 
 ## Bodyweight
 
