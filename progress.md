@@ -285,3 +285,4 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-11-13 | 74.6 |
 | 2026-11-30 | 74.1 |
 | 2026-12-07 | 73.35 |
+| 2026-12-16 | 74.2 |
