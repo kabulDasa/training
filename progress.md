@@ -16,7 +16,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | dip | 25 | 3 |  |
 | ohp | 50 | 5 | 3 |
 | shoulderfly | 12.5 | 11 | 2 |
-| chestfly | 5 | 12 | 2 |
+| chestfly | 5 | 13 | 2 |
 | tricepext | 10 | 11 | 2 |
 | squat | 117.5 | 3 |  |
 | frontsquat | 37.5 | 20 | 2 |
@@ -275,6 +275,9 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-15T09:53:08.597Z | Pull-up | 3 reps top @ +25 kg, 2×3 backoff @ +21.25 kg | normal | 25 | 127.5 | 25 kg, 3 reps |
 | 2026-12-15T09:53:08.597Z | OHP | 3 × 4 @ 50 kg | normal | 50 | 600 | 50 kg, 4 reps, 3 sets |
 | 2026-12-15T09:53:08.597Z | Face Pull | 2 × 11 @ 10 kg | once |  | 220 | 10 kg, 11 reps, 2 sets |
+| 2026-12-19T09:32:10.415Z | Dip | 3 reps top @ +25 kg, 1×3 backoff @ +21.25 kg | hold | 25 | 63.75 | 25 kg, 3 reps |
+| 2026-12-19T09:32:10.415Z | Chest Fly | 2 × 12 @ 5 kg | normal |  | 120 | 5 kg, 12 reps, 2 sets |
+| 2026-12-19T09:32:10.415Z | Shoulder Fly (single arm) | 2 × 12 @ 6.25 kg | hold |  | 150 | 6.25 kg, 12 reps, 2 sets |
 
 ## Bodyweight
 
