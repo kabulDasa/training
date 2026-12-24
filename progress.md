@@ -20,7 +20,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | tricepext | 10 | 11 | 2 |
 | squat | 117.5 | 3 |  |
 | frontsquat | 37.5 | 20 | 2 |
-| pullhold | 3.75 | 3 | 3 |
+| pullhold | 5 | 3 | 3 |
 | latprayer | 10 | 11 | 2 |
 | invertedrowboth | 45 | 6 | 2 |
 | latpulldownboth | 25 | 19 | 2 |
@@ -278,6 +278,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-19T09:32:10.415Z | Dip | 3 reps top @ +25 kg, 1×3 backoff @ +21.25 kg | hold | 25 | 63.75 | 25 kg, 3 reps |
 | 2026-12-19T09:32:10.415Z | Chest Fly | 2 × 12 @ 5 kg | normal |  | 120 | 5 kg, 12 reps, 2 sets |
 | 2026-12-19T09:32:10.415Z | Shoulder Fly (single arm) | 2 × 12 @ 6.25 kg | hold |  | 150 | 6.25 kg, 12 reps, 2 sets |
+| 2026-12-24T08:52:53.376Z | Pull-Up Hold | 3 × 3 @ +3.75 kg | normal | 3.75 | 33.75 | 3.75 kg, 3 reps, 3 sets |
 
 ## Bodyweight
 
