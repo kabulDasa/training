@@ -279,6 +279,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-19T09:32:10.415Z | Chest Fly | 2 × 12 @ 5 kg | normal |  | 120 | 5 kg, 12 reps, 2 sets |
 | 2026-12-19T09:32:10.415Z | Shoulder Fly (single arm) | 2 × 12 @ 6.25 kg | hold |  | 150 | 6.25 kg, 12 reps, 2 sets |
 | 2026-12-24T08:52:53.376Z | Pull-Up Hold | 3 × 3 @ +3.75 kg | normal | 3.75 | 33.75 | 3.75 kg, 3 reps, 3 sets |
+| 2026-12-24T08:57:36.281Z | Tricep Extension | 2 × 11 @ 10 kg | once |  | 220 | 10 kg, 11 reps, 2 sets |
 
 ## Bodyweight
 
