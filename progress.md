@@ -14,7 +14,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | bicepcurl | 7.5 | 10 | 2 |
 | facepull | 10 | 11 | 2 |
 | dip | 25 | 3 |  |
-| ohp | 50 | 5 | 3 |
+| ohp | 50 | 6 | 3 |
 | shoulderfly | 12.5 | 11 | 2 |
 | chestfly | 5 | 13 | 2 |
 | tricepext | 10 | 11 | 2 |
@@ -280,6 +280,9 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-19T09:32:10.415Z | Shoulder Fly (single arm) | 2 × 12 @ 6.25 kg | hold |  | 150 | 6.25 kg, 12 reps, 2 sets |
 | 2026-12-24T08:52:53.376Z | Pull-Up Hold | 3 × 3 @ +3.75 kg | normal | 3.75 | 33.75 | 3.75 kg, 3 reps, 3 sets |
 | 2026-12-24T08:57:36.281Z | Tricep Extension | 2 × 11 @ 10 kg | once |  | 220 | 10 kg, 11 reps, 2 sets |
+| 2026-12-25T09:00:55.204Z | OHP | 3 × 5 @ 50 kg | normal | 50 | 750 | 50 kg, 5 reps, 3 sets |
+| 2026-12-25T09:00:55.205Z | Bicep Curl (both arms) | 2 × 16 @ 25 kg | hold |  | 800 | 25 kg, 16 reps, 2 sets |
+| 2026-12-25T09:00:55.205Z | Front Squat | 2 × 20 @ 37.5 kg | hold | 37.5 | 1500 | 37.5 kg, 20 reps, 2 sets |
 
 ## Bodyweight
 
