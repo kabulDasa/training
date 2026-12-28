@@ -283,6 +283,10 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-25T09:00:55.204Z | OHP | 3 × 5 @ 50 kg | normal | 50 | 750 | 50 kg, 5 reps, 3 sets |
 | 2026-12-25T09:00:55.205Z | Bicep Curl (both arms) | 2 × 16 @ 25 kg | hold |  | 800 | 25 kg, 16 reps, 2 sets |
 | 2026-12-25T09:00:55.205Z | Front Squat | 2 × 20 @ 37.5 kg | hold | 37.5 | 1500 | 37.5 kg, 20 reps, 2 sets |
+| 2026-12-28T12:09:29.929Z | OHP | 3 × 6 @ 50 kg | hold | 50 | 900 | 50 kg, 6 reps, 3 sets |
+| 2026-12-28T12:09:29.930Z | Front Squat | 2 × 20 @ 37.5 kg | hold | 37.5 | 1500 | 37.5 kg, 20 reps, 2 sets |
+| 2026-12-28T12:09:29.930Z | Dumbbell Row | 2 × 11 @ 22.5 kg | hold |  | 495 | 22.5 kg, 11 reps, 2 sets |
+| 2026-12-28T12:09:29.930Z | Bicep Curl (both arms) | 2 × 16 @ 25 kg | hold |  | 800 | 25 kg, 16 reps, 2 sets |
 
 ## Bodyweight
 
