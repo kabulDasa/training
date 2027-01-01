@@ -1,4 +1,4 @@
-/* Today Plan maths for H2-2026.html: warm-up ladders, working sets, and how long ago each
+/* Today Plan maths for archive/H2-2026.html: warm-up ladders, working sets, and how long ago each
    movement was trained. Pure functions of the working sets (STATE) and the session log (HISTORY),
    so the node tests can check them. Loaded as a plain <script> in the page and with require() in
    the node tests. */

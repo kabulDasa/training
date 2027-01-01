@@ -5,12 +5,14 @@ This file links the agent to the athlete's full training context in `notes/power
 
 ## Who This Athlete Is
 
-- **75 kg lifter, u74 class** — former powerlifter, now training streetlifting (H2 2026)
+- **75 kg lifter, u74 class** — former powerlifter, trained streetlifting in H2 2026
 - **Deadlift history:** 210 kg competition PR (Jan 2026, 3 white lights); 220 kg historical PR at 76 kg BW.
   No deadlift in the current program
-- **Current program (H2 2026, as of 2026-11-09):** 3-day split, push / pull / legs + accessories, tracked in
-  `H2-2026.html`; live numbers are in `progress.md` on the `data` branch (`git show origin/data:progress.md`).
-  Main lifts: weighted pull-up, weighted dip, competition squat, OHP; top set + backoff sets
+- **Current program (Q1 2027, from 2027-01-02):** training on the back burner. Three short complex sessions a week,
+  Day A (clean, overhead press, jumping squat) and Day B (chin-up, dip for 3–5 reps) alternating, tracked in
+  `Q1-2027.html` (rules in `complexes.js`). Keep suggestions short and low effort; don't push the H2 main lifts
+- **Previous program (H2 2026):** streetlifting, archived read-only in `archive/H2-2026.html`. Its log is in
+  `progress.md` on the `data` branch (`git show origin/data:progress.md`). Main lifts: weighted pull-up, weighted dip, squat, OHP
 - **Cardio:** easy runs scheduled away from leg day (`notes/running.md`); learning to swim (`notes/swimming.md`)
 
 ---

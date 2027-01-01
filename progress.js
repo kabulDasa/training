@@ -1,4 +1,4 @@
-/* progress.md format + GitHub storage for H2-2026.html.
+/* progress.md format + GitHub storage for Q1-2027.html and archive/H2-2026.html.
    progress.md holds two Markdown tables: "Current working sets" (Key | Weight | Reps | Sets) and
    "Session log" (oldest first, one row per logged session; Before is the working set the log
    replaced, which undo restores, and is blank on rows logged before the column existed), plus an
@@ -65,7 +65,7 @@ function parseMuscles(text){
 
 const HEADER = `# Training progress
 
-Written by \`H2-2026.html\` through the GitHub API whenever a session is logged; each change is a commit
+Written by \`Q1-2027.html\` through the GitHub API whenever a session is logged; each change is a commit
 to this \`data\` branch (the site's code is on \`main\`). Hand edits are fine (keep the table layout):
 pull the \`data\` branch first; the page will ask to reload if it was open.
 `;

@@ -1,4 +1,4 @@
-/* Progression rules for H2-2026.html: how each movement is prescribed and how a logged session moves
+/* Progression rules for archive/H2-2026.html: how each movement is prescribed and how a logged session moves
    its working set. A rule per movement key (each arm variant has its own):
      scheme       'topset'   = one top set (working set weight × reps), then backoff sets at backoffPct %
                                of it, rounded to backoffRound kg, backoffReps reps each; backoffSets of

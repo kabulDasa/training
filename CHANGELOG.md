@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **New main page: Q1 2027 complexes** (`Q1-2027.html`). Three short sessions a week, Day A (clean, overhead press,
+  jumping squat) and Day B (chin-up, dip) alternating. Day A starts at the empty bar for 10–12 reps, Day B at bodyweight
+  for 3–5. More than 3 sets adds a rep next time; at the top of the range it adds 2.5 kg and goes back to the bottom.
+- **H2 2026 tracker archived** at `archive/H2-2026.html`, read-only. Its sessions, working sets and bodyweight stay in
+  `progress.md`. The old `H2-2026.html` address opens the current program, so saved pages and tokens keep working.
+
 - Pull-Up Hold cue now says how long to hold: 3 s at the top of each rep.
 - New note: `notes/injury/ulnar-nerve.md` on ring/pinky finger tingling (cubital tunnel vs wrist vs neck,
   nerve glides, training changes, prevention and when to see someone).
