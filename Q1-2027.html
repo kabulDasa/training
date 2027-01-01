@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complexes — Q1 2027</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1e2e;
+  --surface2: #252b3d;
+  --border: #2d3348;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --pull: #3b82f6;
+  --pull-dim: rgba(59,130,246,0.12);
+  --push: #f97316;
+  --push-dim: rgba(249,115,22,0.12);
+  --legs: #10b981;
+  --legs-dim: rgba(16,185,129,0.12);
+  --purple: #a855f7;
+  --purple-dim: rgba(168,85,247,0.12);
+  --gold: #f59e0b;
+  --gold-dim: rgba(245,158,11,0.12);
+  --red: #ef4444;
+  --red-dim: rgba(239,68,68,0.12);
+  --r: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.5}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:18px 24px}
+.hi{max-width:820px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:21px;font-weight:800;color:var(--gold);letter-spacing:-.3px}
+h2{font-size:17px;font-weight:700}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+a{color:var(--gold)}
+.hstats{display:flex;gap:20px;flex-wrap:wrap}
+.slabel{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.sval{font-size:13px;font-weight:600}
+.wdot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted);margin-right:4px}
+.wdot.on{background:var(--legs);border-color:var(--legs)}
+
+/* TABS */
+.tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;display:flex;overflow-x:auto}
+.tb{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:12px 16px;cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap}
+.tb:hover{color:var(--text)}
+.tb.active{color:var(--gold);border-bottom-color:var(--gold)}
+main{max-width:820px;margin:0 auto;padding:24px}
+.tp{display:none}
+.tp.active{display:block}
+@media(max-width:600px){main{padding:16px}header{padding:14px 16px}.tabs{padding:0 6px}}
+
+/* CARDS */
+.cc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px;overflow-x:auto}
+.ctitle{font-size:15px;font-weight:700;margin-bottom:4px}
+.csub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.dayh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.daysw{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.daysw button{background:var(--surface2);border:none;color:var(--muted);font-size:13px;font-weight:600;padding:8px 16px;cursor:pointer}
+.daysw button+button{border-left:1px solid var(--border)}
+.daysw button.on{background:var(--gold-dim);color:var(--gold)}
+.goal{font-size:32px;font-weight:800;line-height:1.2;margin-top:16px}
+.goal small{font-size:14px;font-weight:600;color:var(--muted);margin-left:6px}
+.moves{list-style:none;margin:16px 0;display:flex;flex-direction:column;gap:8px}
+.moves li{background:var(--surface2);border-radius:8px;padding:10px 12px}
+.mname{font-weight:600}
+.mreps{color:var(--gold);font-weight:700;margin-right:6px}
+.mmus{font-size:12px;color:var(--muted);float:right;margin-left:10px;line-height:22px}
+.mcue{font-size:13px;color:var(--muted)}
+.esets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.eset{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface2);color:var(--muted);font-size:16px;font-weight:700;cursor:pointer}
+.eset:hover{border-color:var(--gold);color:var(--text)}
+.eset.done{background:var(--legs-dim);border-color:var(--legs);color:var(--legs)}
+.logrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logbtn{background:var(--gold-dim);border:1px solid rgba(245,158,11,.4);color:var(--gold);font-size:14px;font-weight:700;padding:10px 18px;border-radius:6px;cursor:pointer}
+.logbtn:hover{background:var(--gold);color:#000}
+.pbtn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px}
+.pbtn:hover{border-color:var(--gold);color:var(--text)}
+.next{font-size:13px;color:var(--muted)}
+.next.ok{color:var(--legs)}
+.rules{margin-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.emptychart{font-size:13px;color:var(--muted);text-align:center;padding:30px 0}
+.cleg{display:flex;gap:18px;margin-top:10px;font-size:13px}
+.ldot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:5px}
+.dt{width:100%;border-collapse:collapse;font-size:13px}
+.dt th{text-align:left;padding:6px 8px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:600}
+.dt td{padding:7px 8px;border-bottom:1px solid var(--border)}
+.dt tr:last-child td{border-bottom:none}
+.tm{color:var(--muted)}
+/* on a phone the chart scrolls sideways instead of shrinking until its labels can't be read */
+#chart,#chartBw{overflow-x:auto}
+#chart svg,#chartBw svg{min-width:560px}
+.dt td{white-space:nowrap}
+@media(max-width:600px){.cc{padding:16px}.dt th,.dt td{padding:7px 5px}}
+.tag-hold{color:var(--muted)}.tag-normal{color:var(--legs)}
+.delbtn{background:var(--red-dim);border:1px solid rgba(239,68,68,.4);color:var(--red);width:28px;height:28px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:700}
+.delbtn:hover{background:var(--red);color:#fff}
+button:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.savestatus{margin-bottom:16px;padding:8px 12px;border-radius:8px;font-size:13px;background:var(--legs-dim);color:var(--legs);border:1px solid rgba(16,185,129,.35)}
+.savestatus-err{background:var(--red-dim);color:var(--red);border-color:rgba(239,68,68,.4)}
+.bwform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.bwform input{width:110px}
+input{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:16px}
+.ghform{display:flex;flex-direction:column;gap:10px;max-width:460px}
+.ghform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.ghbtns{display:flex;gap:8px;align-items:center}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div>
+      <h1>Complexes · Q1 2027</h1>
+      <div class="sub">3 short sessions a week · <a href="archive/H2-2026.html">H2 archive</a></div>
+    </div>
+    <div class="hstats" id="hstats"></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tb active" onclick="showTab('today',this)">Today</button>
+  <button class="tb" onclick="showTab('program',this)">Program</button>
+  <button class="tb" onclick="showTab('chart',this)">Progress</button>
+  <button class="tb" onclick="showTab('settings',this)">Settings</button>
+</div>
+
+<main>
+<div id="savestatus" class="savestatus" style="display:none"></div>
+
+<div id="tab-today" class="tp active"><div id="today"></div></div>
+
+<div id="tab-program" class="tp">
+  <div class="cc">
+    <div class="ctitle">How it works</div>
+    <ul class="rules" id="rules"></ul>
+  </div>
+  <div id="program"></div>
+</div>
+
+<div id="tab-chart" class="tp">
+  <div class="cc">
+    <div class="ctitle">Weight</div>
+    <div class="csub">Day A: the bar and plates. Day B: added belt weight, 0 = bodyweight.</div>
+    <div id="chart"></div>
+    <div class="cleg"><span><span class="ldot" style="background:#f97316"></span>Day A</span><span><span class="ldot" style="background:#3b82f6"></span>Day B</span></div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Session log</div>
+    <div class="csub">Most recent first. ✕ removes the latest session.</div>
+    <table class="dt"><thead><tr><th>Date</th><th>Day</th><th>Sets × reps</th><th>Outcome</th><th></th></tr></thead><tbody id="logtbody"></tbody></table>
+    <div id="logempty" class="emptychart">No complexes logged yet.</div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Bodyweight</div>
+    <div class="csub">One entry per day, carried on from H2. Logging again the same day replaces it.</div>
+    <div class="bwform"><input id="bwInput" type="number" inputmode="decimal" step="0.05" min="20" max="300" placeholder="kg" aria-label="Bodyweight in kg"><button class="logbtn needtoken" onclick="logBodyweight()">Log today's bodyweight</button></div>
+    <div id="chartBw"></div>
+  </div>
+</div>
+
+<div id="tab-settings" class="tp">
+  <div class="cc">
+    <div class="ctitle">GitHub sync</div>
+    <div class="csub">A device already set up for the H2 tracker works here with the same token. Otherwise paste a fine-grained token with <b>Contents: Read and write</b> on this repository only. It stays in this browser.</div>
+    <div class="ghform">
+      <label>Repository <input id="ghRepo" autocomplete="off" spellcheck="false"></label>
+      <label>Token <input id="ghToken" type="password" autocomplete="off" spellcheck="false"></label>
+      <div class="ghbtns">
+        <button class="logbtn" onclick="saveGhSettings()">Save &amp; reload</button>
+        <button class="pbtn" id="ghForget" onclick="forgetGhToken()">Forget token</button>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script src="progress.js"></script>
+<script src="complexes.js"></script>
+<script>
+/* ---------- storage: progress.md on the `data` branch (progress.js), as in archive/H2-2026.html ----------
+   DATA is the whole file as loaded. This page only adds or removes "Complex A/B" log rows and
+   bodyweight entries and saves the rest back unchanged. */
+const C = Complexes;
+const GH_DEFAULTS = {repo:'kabulDasa/training', branch:'data', path:'progress.md', token:''};
+const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+function loadGhConfig(){
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('q2_github') || '{}') || {}; }catch(_){}
+  const cfg = {...GH_DEFAULTS};
+  if(typeof saved.repo === 'string' && REPO_RE.test(saved.repo)) cfg.repo = saved.repo;
+  if(typeof saved.token === 'string') cfg.token = saved.token;
+  return cfg;
+}
+const GH = loadGhConfig();
+const READONLY = !GH.token;
+let DATA = null, SHA = null, SAVING = false;
+
+function store(){
+  const [owner, repo] = GH.repo.split('/');
+  return Progress.makeStore({owner, repo, branch:GH.branch, path:GH.path, token:GH.token});
+}
+function showStatus(msg, isError){
+  const el = document.getElementById('savestatus');
+  el.textContent = msg;
+  el.className = 'savestatus' + (isError ? ' savestatus-err' : '');
+  el.style.display = msg ? 'block' : 'none';
+}
+async function load(){
+  try{
+    ({data: DATA, sha: SHA} = await store().load());
+    showStatus(READONLY ? 'Read-only: add a GitHub token in Settings to log sessions.' : '', READONLY);
+    render();
+  }catch(e){ showStatus(`Could not load ${GH.path} from ${GH.repo} (${GH.branch}): ${e.message}`, true); }
+}
+/* commit `next` as progress.md; DATA only changes once GitHub has it, so a failed save loses nothing */
+async function save(next, message){
+  if(SAVING || READONLY || !DATA) return false;
+  SAVING = true; render(); showStatus('Saving…');
+  let ok = false;
+  try{
+    SHA = await store().save(next, SHA, message);
+    DATA = next; ok = true;
+    showStatus('Saved');
+    setTimeout(()=>{ if(document.getElementById('savestatus').textContent === 'Saved') showStatus(''); }, 3000);
+  }catch(e){
+    if(e instanceof Progress.ConflictError){
+      alert('progress.md changed on GitHub since this page loaded (another device, tab or a hand edit). Reloading: your ticked sets are kept, so press Log again.');
+      location.reload();
+    } else showStatus('Not saved: ' + e.message + '. Nothing was logged; try again.', true);
+  }
+  SAVING = false; render();
+  return ok;
+}
+
+/* ---------- today ---------- */
+function fmt(v){ return String(Math.round(v*100)/100); }
+function localDate(d=new Date()){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+let PICKED = null;  /* a day chosen instead of the suggested one, until the next log */
+const currentDay = ()=> PICKED || C.nextDay(DATA.history);
+/* sets ticked so far today, per day, kept on this device until logged (yesterday's are dropped) */
+function getSets(day){
+  try{
+    const d = JSON.parse(localStorage.getItem('q1_sets_'+day) || 'null');
+    return d && d.date === localDate() && Number.isInteger(d.sets) && d.sets > 0 ? d.sets : 0;
+  }catch(_){ return 0; }
+}
+function setSets(day, sets){
+  try{ localStorage.setItem('q1_sets_'+day, JSON.stringify({date: localDate(), sets})); }catch(_){}
+  render();
+}
+/* tap set n = n sets done; tap the last one again to take it back */
+function tapSet(n){ const d = currentDay(); setSets(d, getSets(d) === n ? n-1 : n); }
+function pickDay(day){ PICKED = day; render(); }
+
+function movesHtml(c, reps){
+  return `<ol class="moves">${c.moves.map(m=>`<li><span class="mmus">${m.muscles}</span><div class="mname">${reps ? `<span class="mreps">${reps}</span>` : ''}${m.name}</div><div class="mcue">${m.cue}</div></li>`).join('')}</ol>`;
+}
+function renderToday(){
+  const day = currentDay(), c = C.COMPLEXES[day], t = C.target(DATA.history, day), sets = getSets(day);
+  const doneToday = C.sessions(DATA.history).filter(s=>localDate(new Date(s.date)) === localDate()).map(s=>C.COMPLEXES[s.day].name);
+  const shown = Math.max(C.SETS_TO_BEAT + 3, sets + 1);
+  document.getElementById('today').innerHTML = `<div class="cc">
+    <div class="dayh">
+      <div><h2>${c.name}</h2><div class="sub">${doneToday.length ? `${doneToday.join(' and ')} logged today. This is the next session.` : c.focus}</div></div>
+      <div class="daysw">${Object.entries(C.COMPLEXES).map(([id,x])=>`<button class="${id===day?'on':''}" aria-pressed="${id===day}" onclick="pickDay('${id}')">${x.name}</button>`).join('')}</div>
+    </div>
+    <div class="goal">${C.loadText(day, t.weight)} × ${t.reps}<small>${C.plates(day, t.weight)}</small></div>
+    ${movesHtml(c, t.reps)}
+    <div class="csub" style="margin:0">${c.moves.map(m=>m.name).join(" + ")}, back to back, is one set. Do as many as you have time for.</div>
+    <div class="esets">${Array.from({length:shown},(_,i)=>`<button class="eset${i<sets?' done':''}" aria-label="${i+1} sets done" onclick="tapSet(${i+1})">${i+1}</button>`).join('')}</div>
+    <div class="logrow">
+      <span class="next${C.succeeded(sets)?' ok':''}">${sets ? C.nextText(day, t, sets) : `${C.SETS_TO_BEAT+1} or more sets to progress`}</span>
+      <button class="logbtn" onclick="logSession()"${READONLY || SAVING || !sets ? ' disabled' : ''}>Log session</button>
+    </div></div>`;
+}
+async function logSession(){
+  const day = currentDay(), sets = getSets(day);
+  if(!sets) return;
+  const row = C.logRow(DATA.history, day, sets);
+  if(await save({...DATA, history:[...DATA.history, row]}, `Log ${row.exercise}: ${row.result}`)){
+    PICKED = null;
+    setSets(day, 0);
+  }
+}
+
+/* ---------- program, progress ---------- */
+function renderProgram(){
+  const {a:A, b:B} = C.COMPLEXES;
+  document.getElementById('rules').innerHTML = [
+    `${C.PER_WEEK} sessions a week, alternating: A, B, A, then B, A, B.`,
+    `Day A starts with the empty bar, ${A.repStart}–${A.repCap} reps of each movement. Day B starts at bodyweight, ${B.repStart}–${B.repCap} reps.`,
+    `More than ${C.SETS_TO_BEAT} sets: add 1 rep next time. ${C.SETS_TO_BEAT} or fewer: repeat.`,
+    `More than ${C.SETS_TO_BEAT} sets at the top of the range (${A.repCap} on A, ${B.repCap} on B): add ${C.INC} kg and go back to the bottom (${A.repStart} or ${B.repStart}).`,
+    'Each day progresses on its own.',
+  ].map(x=>`<li>${x}</li>`).join('');
+  document.getElementById('program').innerHTML = Object.entries(C.COMPLEXES).map(([id,c])=>{
+    const t = C.target(DATA.history, id);
+    return `<div class="cc"><div class="dayh"><div><h2>${c.name}</h2><div class="sub">${c.focus}</div></div><div class="sval">${C.loadText(id, t.weight)} × ${t.reps}</div></div>${movesHtml(c)}</div>`;
+  }).join('');
+}
+function renderHeader(){
+  const n = C.thisWeek(DATA.history), bw = (DATA.bodyweight || []).slice(-1)[0];
+  const dots = Array.from({length:Math.max(C.PER_WEEK,n)},(_,i)=>`<span class="wdot${i<n?' on':''}"></span>`).join('');
+  document.getElementById('hstats').innerHTML = `<div><div class="slabel">This week</div><div class="sval">${dots}${n} of ${C.PER_WEEK}</div></div>`
+    + (bw ? `<div><div class="slabel">Bodyweight</div><div class="sval">${fmt(bw.kg)} kg · ${bw.date}</div></div>` : '');
+}
+function renderProgress(){
+  const all = C.sessions(DATA.history);
+  const series = (day,color)=>({color, pts: all.filter(s=>s.day===day).map(s=>({t:new Date(s.date).getTime(), v:s.weight}))});
+  renderLineChart(document.getElementById('chart'), [series('a','#f97316'), series('b','#3b82f6')], 'kg', false);
+  document.getElementById('logempty').style.display = all.length ? 'none' : '';
+  document.getElementById('logtbody').innerHTML = all.slice().reverse().map((s,i)=>{
+    const ok = C.succeeded(s.sets);
+    return `<tr><td class="tm">${new Date(s.date).toLocaleDateString()}</td><td>${C.COMPLEXES[s.day].name}</td><td>${s.sets} × ${s.reps} · ${C.loadText(s.day, s.weight)}</td><td class="${ok?'tag-normal':'tag-hold'}">${ok?'Progressed':'Repeat'}</td>`
+      + `<td>${i===0 ? `<button class="delbtn needtoken" title="Remove this session" aria-label="Remove this session" onclick="undoLast()">✕</button>` : ''}</td></tr>`;
+  }).join('');
+  const bw = (DATA.bodyweight || []).map(b=>{ const [y,m,d]=b.date.split('-').map(Number); return {t:new Date(y,m-1,d,12).getTime(), v:b.kg}; });
+  renderLineChart(document.getElementById('chartBw'), [{color:'#f59e0b', pts:bw}], 'kg', false);
+}
+function undoLast(){
+  const s = C.sessions(DATA.history).pop();
+  if(!s) return;
+  const h = DATA.history[s.index];
+  if(!confirm(`Remove the last session (${h.exercise}, ${h.result})? The target goes back to what it was.`)) return;
+  save({...DATA, history: DATA.history.filter((_,i)=>i!==s.index)}, `Undo latest ${h.exercise} log`);
+}
+async function logBodyweight(){
+  const input = document.getElementById('bwInput'), kg = Math.round(Number(input.value)*100)/100;
+  if(!input.value.trim() || !(kg >= 20 && kg <= 300)){ alert('Enter your bodyweight in kg (20–300).'); input.focus(); return; }
+  const date = localDate(), list = DATA.bodyweight || [], prev = list.find(b=>b.date===date);
+  if(prev && prev.kg !== kg && !confirm(`Replace today's ${fmt(prev.kg)} kg with ${fmt(kg)} kg?`)) return;
+  const bodyweight = list.filter(b=>b.date!==date).concat({date, kg}).sort((a,b)=>a.date<b.date?-1:1);
+  if(await save({...DATA, bodyweight}, `Log bodyweight: ${fmt(kg)} kg`)) input.value = '';
+}
+
+/* ---------- line chart (as in archive/H2-2026.html) ---------- */
+/* pick a readable gridline step for whatever magnitude of numbers a chart holds
+   (top-set weight ~tens of kg vs. backoff volume ~hundreds of kg-reps) */
+function niceStep(range){
+  const rough = Math.max(range, 1) / 6;
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  const norm = rough / mag;
+  const step = norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10;
+  return step * mag;
+}
+/* fromZero=false fits the y-axis to the data (bodyweight moves within a few kg) */
+function renderLineChart(container, seriesList, yLabel, fromZero=true){
+  if(seriesList.every(s=>s.pts.length===0)){
+    container.innerHTML = '<div class="emptychart">No sessions logged yet — log a session to start this chart.</div>';
+    return;
+  }
+  container.innerHTML = `<svg viewBox="0 0 860 300" style="width:100%;height:auto;display:block"></svg>`;
+  const svg = container.querySelector('svg');
+  const W=860,H=300,pad={t:24,r:30,b:56,l:56};
+  const cW=W-pad.l-pad.r, cH=H-pad.t-pad.b;
+
+  const allPts = seriesList.flatMap(s=>s.pts);
+  const allV = allPts.map(p=>p.v);
+  const allT = allPts.map(p=>p.t);
+  const rawMin = fromZero ? Math.min(0, ...allV) : Math.min(...allV), rawMax = Math.max(...allV);
+  const step = niceStep(rawMax-rawMin);
+  const minV = Math.floor(rawMin/step)*step;
+  const maxV = Math.ceil(rawMax/step)*step + step;
+  const minT = Math.min(...allT), maxT = Math.max(...allT);
+  const tSpan = Math.max(1, maxT-minT);
+  const xS=t=>pad.l+((t-minT)/tSpan)*cW, yS=v=>pad.t+cH-((v-minV)/(maxV-minV||1))*cH;
+
+  let h='';
+  for(let v=Math.ceil(minV/step)*step; v<=maxV; v+=step){
+    h+=`<line x1="${pad.l}" y1="${yS(v)}" x2="${W-pad.r}" y2="${yS(v)}" stroke="#2d3348" stroke-width="1"/>`;
+    h+=`<text x="${pad.l-6}" y="${yS(v)+4}" text-anchor="end" font-size="11" fill="#64748b">${v}</text>`;
+  }
+  seriesList.forEach(s=>{
+    if(s.pts.length===0) return;
+    const pts = s.pts.slice().sort((a,b)=>a.t-b.t);
+    const path = pts.map(p=>`${xS(p.t)},${yS(p.v)}`).join(' L ');
+    h+=`<path d="M ${path}" stroke="${s.color}" stroke-width="2.5" fill="none" stroke-linejoin="round" opacity="0.9"${s.dash?' stroke-dasharray="6 4"':''}/>`;
+    if(s.dots!==false) pts.forEach(p=>{
+      h+=`<circle cx="${xS(p.t)}" cy="${yS(p.v)}" r="4" fill="${s.color}" stroke="#0f1117" stroke-width="2"/>`;
+    });
+  });
+
+  /* x-axis: one tick + date label per logged session (deduped across series by day) */
+  h+=`<line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="#2d3348" stroke-width="1"/>`;
+  const sessionTimes = [...new Set(allT)].sort((a,b)=>a-b);
+  sessionTimes.forEach(t=>{
+    const x = xS(t);
+    const label = new Date(t).toLocaleDateString(undefined, {month:'numeric', day:'numeric'});
+    h+=`<line x1="${x}" y1="${H-pad.b}" x2="${x}" y2="${H-pad.b+4}" stroke="#64748b" stroke-width="1"/>`;
+    h+=`<text x="0" y="0" text-anchor="end" font-size="10" fill="#64748b" transform="translate(${x},${H-pad.b+8}) rotate(-45)">${label}</text>`;
+  });
+
+  h+=`<text x="${pad.l-42}" y="${pad.t+cH/2}" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90,${pad.l-42},${pad.t+cH/2})">${yLabel}</text>`;
+  svg.innerHTML = h;
+}
+
+
+/* ---------- settings (same device settings as archive/H2-2026.html) ---------- */
+function renderGhSettings(){
+  document.getElementById('ghRepo').value = GH.repo;
+  document.getElementById('ghToken').placeholder = GH.token ? 'saved on this device; paste to replace' : 'github_pat_…';
+  document.getElementById('ghForget').style.display = GH.token ? '' : 'none';
+}
+function writeGhConfig(cfg){
+  try{ localStorage.setItem('q2_github', JSON.stringify(cfg)); }
+  catch(_){ alert('This browser blocks storage, so the token can\'t be kept (private browsing?).'); return; }
+  location.reload();
+}
+function saveGhSettings(){
+  const repo = document.getElementById('ghRepo').value.trim(), token = document.getElementById('ghToken').value.trim();
+  if(!REPO_RE.test(repo)){ alert('Repository must look like owner/name'); return; }
+  writeGhConfig({repo, token: token || GH.token});
+}
+function forgetGhToken(){
+  if(confirm('Remove the GitHub token from this device? Logging stops until you add one again.')) writeGhConfig({repo: GH.repo, token:''});
+}
+
+function showTab(id, btn){
+  document.querySelectorAll('.tp').forEach(t=>t.classList.toggle('active', t.id === 'tab-'+id));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('active', b === btn));
+}
+function render(){
+  renderToday(); renderProgram(); renderHeader(); renderProgress();
+  document.querySelectorAll('.needtoken').forEach(b=>{ b.disabled = READONLY || SAVING; });
+}
+renderGhSettings();
+load();
+</script>
+</body>
+</html>

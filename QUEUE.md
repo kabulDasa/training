@@ -1,6 +1,8 @@
 # Queue — H2 2026 tracker
 
-Features for `H2-2026.html` (started as a copy of the now-deleted `Q2-2026.html`; same `progress.md` on the `data` branch).
+**Archived 2027-01-02:** the H2 tracker is now `archive/H2-2026.html` (read-only); the current program is `Q1-2027.html`.
+
+Features for the H2 tracker (started as a copy of the now-deleted `Q2-2026.html`; same `progress.md` on the `data` branch).
 `Q2-2026.html` was retired and deleted (2026-11-09). ✅ `index.html` opens H2 since #10.
 Ordered by priority. Each item is one branch + PR into `main`; merges happen one at a time, in this order.
 Flow: the queue is updated here first, an agent builds each item on its branch and opens the PR, and

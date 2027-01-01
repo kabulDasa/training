@@ -1,4 +1,4 @@
-/* Peak planner for H2-2026.html: from each main lift's newest logged top set (and its RPE), an
+/* Peak planner for archive/H2-2026.html: from each main lift's newest logged top set (and its RPE), an
    estimated 1RM, a week-by-week taper from triples to singles up to a competition date, and the three
    attempts for that day. Pure functions of the session log, bodyweight and the competition date, so
    the node tests can check them. Loaded as a plain <script> in the page and with require() in the node

@@ -1,16 +1,16 @@
 # training
 
-Streetlifting / powerlifting training notes and the Q2 2026 program tracker.
+Streetlifting / powerlifting training notes and the current program tracker.
 
-## Q2 2026 tracker
+## Tracker
 
 **https://kabuldasa.github.io/training/** (GitHub Pages, served from `main`)
 
-`H2-2026.html` is the program page (the site's front page): current working sets, tap-to-log backoff sets, progression,
-charts and a session log. Progress lives in **`progress.md`** (plain Markdown tables) on the
+`Q1-2027.html` is the program page (the site's front page): two alternating complexes, tap-to-log sets,
+progression, charts and a session log. Progress lives in **`progress.md`** (plain Markdown tables) on the
 **`data` branch** of this repo, not on `main`. The page reads it and commits every log, undo or reset
 to `data` through the GitHub API, so it works the same from any device and every change is in the git
-history (`Log Squat: 3 reps top @ 107.5 kg, …`). Logging never touches `main`, so it doesn't change
+history (`Log Complex A: 4 × 10 @ 20 kg`). Logging never touches `main`, so it doesn't change
 the site's code or trigger a Pages build.
 
 ### Getting the data
@@ -61,13 +61,16 @@ and set the load under Current working sets by hand.
 - `notes/`: athlete profile and reference notes (`powerlifting_summary.md`, `streetlifting.md`) and the cardio
   progressions (`running.md`, `swimming.md`: current stage, targets, drills), and `main-lifts.md`
   (each main lift's open issue and how it's being fixed)
-- `H2-2026.html`: H2 2026 tracker, in progress (same `progress.md`); planned features in `QUEUE.md`.
+- `complexes.js`: the Q1 2027 complexes and their progression (the next target comes from the session log)
+- `archive/H2-2026.html`: H2 2026 streetlifting tracker, read-only. Its log (top sets, RPE, volume), last working sets
+  and bodyweight are still in `progress.md`, for progression and 1RM analysis later; its features are in `QUEUE.md`.
   `plan.js` holds its Today Plan maths (warm-ups, working sets, freshness), `movements.js` the movement grouping,
   `peak.js` the Peak tab's competition taper (1RM estimate, weekly top sets, attempts),
   `rules.js` the progression rules (defaults, validation, advancing a working set; editable in Settings and
   stored in progress.md's optional `## Progression rules` table when they differ from the default)
 - `intensity-app-analysis/`: compares an Intensity app export with the H2 movements
-- `archive/`: retired Q1–Q2 2026 material, kept for reference and not maintained (`Q2-2026.md` program notes,
+- `H2-2026.html`: forwards to the front page, because phones have that address saved
+- `archive/`: also holds retired Q1–Q2 2026 material, kept for reference and not maintained (`Q2-2026.md` program notes,
   the static `Q2-2026-alt.html` and `streetlifting_program.html` pages, and `streetlifting_tests.feature`,
   the Q2 program's spec). The old `Q2-2026.html` tracker was deleted (it's in git history); H2 replaced it
 

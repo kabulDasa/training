@@ -7,14 +7,14 @@ const M = require('../movements.js');
 
 /* the program's STATE keys, read from DEFAULT_STATE in the page so a new movement can't be left out */
 function pageKeys(){
-  const html = fs.readFileSync(path.join(__dirname, '..', 'H2-2026.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'archive', 'H2-2026.html'), 'utf8');
   const block = html.match(/const DEFAULT_STATE = \{([\s\S]*?)\n\};/)[1];
   return [...block.matchAll(/^\s*([a-z][a-z0-9]*)\s*:/gm)].map(m => m[1]);
 }
 
 /* cardio has no working set, so it isn't one of the page's program keys */
 const current = () => Object.keys(M.MOVEMENTS).filter(k => !M.MOVEMENTS[k].retired && !M.isCardio(k));
-const pageHtml = () => fs.readFileSync(path.join(__dirname, '..', 'H2-2026.html'), 'utf8');
+const pageHtml = () => fs.readFileSync(path.join(__dirname, '..', 'archive', 'H2-2026.html'), 'utf8');
 /* {key: value} pairs of a `const NAME = {...};` object of key:'string' or key:fn entries in the page */
 function pageMap(name){
   const block = pageHtml().match(new RegExp(`const ${name} = \\{([\\s\\S]*?)\\n\\};`))[1];
@@ -41,7 +41,7 @@ test('every exercise name in the session log maps to a movement', () => {
 });
 
 test("the page's EXERCISE_KEY agrees with movements.js", () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'H2-2026.html'), 'utf8');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'archive', 'H2-2026.html'), 'utf8');
   const block = html.match(/const EXERCISE_KEY = \{([\s\S]*?)\n\};/)[1];
   const pairs = [...block.matchAll(/'([^']+)':'([a-z0-9]+)'/g)];
   assert.ok(pairs.length);

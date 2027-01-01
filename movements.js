@@ -1,4 +1,4 @@
-/* Movement grouping for H2-2026.html: which day each movement belongs to, its category, and the
+/* Movement grouping for archive/H2-2026.html: which day each movement belongs to, its category, and the
    muscles it trains. Keys are the STATE / progress.md keys. muscles holds the sets credited to each
    muscle per working set (1 = primary, 0.5 = secondary), which the weekly volume chart sums.
    Big compounds are the main barbell/bodyweight lifts; the remaining accessories count as

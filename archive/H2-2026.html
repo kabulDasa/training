@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streetlifting — H2 2026 (archive)</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1e2e;
+  --surface2: #252b3d;
+  --border: #2d3348;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --pull: #3b82f6;
+  --pull-dim: rgba(59,130,246,0.12);
+  --push: #f97316;
+  --push-dim: rgba(249,115,22,0.12);
+  --legs: #10b981;
+  --legs-dim: rgba(16,185,129,0.12);
+  --purple: #a855f7;
+  --purple-dim: rgba(168,85,247,0.12);
+  --gold: #f59e0b;
+  --gold-dim: rgba(245,158,11,0.12);
+  --red: #ef4444;
+  --red-dim: rgba(239,68,68,0.12);
+  --r: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.5}
+
+/* HEADER */
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:18px 24px}
+.hi{max-width:1100px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:21px;font-weight:800;color:var(--gold);letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.hstats{display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start}
+.stat{text-align:right}
+.slabel{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.sval{font-size:13px;font-weight:600}
+.pbtn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;transition:border-color .15s;align-self:flex-start}
+.pbtn:hover{border-color:var(--gold);color:var(--text)}
+
+/* TABS */
+.tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 24px;display:flex;overflow-x:auto}
+.tb{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);padding:12px 16px;cursor:pointer;font-size:14px;font-weight:500;white-space:nowrap;transition:color .15s,border-color .15s}
+.tb:hover{color:var(--text)}
+.tb.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* MAIN */
+main{max-width:1100px;margin:0 auto;padding:24px}
+.tp{display:none}
+.tp.active{display:block}
+.daynote{margin-bottom:16px;font-size:13px;color:var(--muted);text-align:center}
+
+/* SESSIONS */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:840px){.sgrid{grid-template-columns:1fr}}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.sch{padding:11px 15px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.sdot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+.dot-push{background:var(--push-dim);color:var(--push)}
+.dot-pull{background:var(--pull-dim);color:var(--pull)}
+.dot-legs{background:var(--legs-dim);color:var(--legs)}
+.stitle{font-weight:700;font-size:14px}
+.ssub{font-size:12px;color:var(--muted)}
+.sbody{padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.cgroup{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+.cgroup:first-child{margin-top:0}
+.cgroup-empty{font-size:12px;color:var(--muted);opacity:.6;font-style:italic;padding:0 2px}
+
+/* EXERCISE ROW */
+.er{background:var(--surface2);border-radius:8px;padding:10px 12px}
+.etop{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none}
+.ename{font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.b-isf {background:var(--gold-dim);  color:var(--gold);  font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;letter-spacing:.3px;text-transform:uppercase;flex-shrink:0}
+.b-aux {background:var(--pull-dim);  color:var(--pull);  font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;letter-spacing:.3px;text-transform:uppercase;flex-shrink:0}
+.b-acc {background:var(--surface);   color:var(--muted); font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;letter-spacing:.3px;text-transform:uppercase;border:1px solid var(--border);flex-shrink:0}
+.eload{text-align:right;flex-shrink:0}
+.escheme{font-weight:700;font-size:14px;color:var(--gold)}
+.eweight{font-size:11px;color:var(--muted)}
+.ecues{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);display:none}
+.ecues.open{display:block}
+.cl{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.cl li::before{content:'→ ';color:var(--gold)}
+.cl li span{color:var(--text)}
+
+.ewu{display:flex;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap;font-size:11px}
+.ewu-label{color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600;font-size:10px;margin-right:2px;flex-shrink:0}
+.ewu-set{padding:2px 6px;border-radius:4px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:600}
+.ewu-arr{color:var(--border)}
+
+/* TOP SET / BACKOFF HIGHLIGHT */
+.loadrow{display:flex;gap:8px;margin-top:8px}
+.loadbox{flex:1;border-radius:8px;padding:7px 10px;min-width:0}
+.loadbox-top{background:var(--gold-dim);border:1px solid rgba(245,158,11,.35)}
+.loadbox-backoff{background:var(--pull-dim);border:1px solid rgba(59,130,246,.35)}
+.loadlabel{font-size:9px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:2px}
+.loadbox-top .loadlabel{color:var(--gold)}
+.loadbox-backoff .loadlabel{color:var(--pull)}
+.loadval{font-size:15px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* TAP ROW */
+.taprow-wrap{margin-top:10px}
+.taplabel{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:600;margin-bottom:4px}
+.esets{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.eset{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;user-select:none;padding:0;flex-shrink:0}
+.eset:hover{border-color:var(--gold);color:var(--text)}
+.eset.done{background:var(--legs-dim);border-color:var(--legs);color:var(--legs)}
+.eset-bonus{border-color:rgba(245,158,11,.35);color:var(--gold)}
+.eset-bonus:hover{border-color:var(--gold)}
+.eset-bonus.done{background:var(--gold-dim);border-color:var(--gold);color:var(--gold)}
+
+.logrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
+.logbtn{background:var(--gold-dim);border:1px solid rgba(245,158,11,.4);color:var(--gold);font-size:12px;font-weight:700;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .15s}
+.logbtn:hover{background:var(--gold);color:#000}
+.eoutcome{font-size:11px}
+.eout{display:inline-block;font-size:11px;padding:3px 8px;border-radius:4px;font-weight:600}
+.eout-ok{background:var(--legs-dim);color:var(--legs)}
+.eout-bonus{background:var(--gold-dim);color:var(--gold)}
+.eout-miss{background:var(--red-dim);color:var(--red)}
+
+/* TODAY PLAN */
+.tpresets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tpreset{position:relative}
+.tpreset.suggested{border-color:var(--gold);color:var(--gold)}
+.tpreset .tsug{font-size:9px;text-transform:uppercase;letter-spacing:.4px;font-weight:700;margin-left:6px}
+.tpicker{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tpgroup-title{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:6px}
+.tchips{display:flex;flex-direction:column;gap:5px}
+.pk td{vertical-align:top}
+.pk tr.pk-now td{background:var(--gold-dim)}
+.trpe{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
+.trpe select{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:6px;font:inherit;padding:3px 6px}
+.trpe .terr{color:var(--push)}
+.tchip{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;background:var(--surface2);border:1px solid var(--border);border-left:4px solid var(--fresh-c);border-radius:6px;padding:6px 10px;color:var(--text);font-size:13px;cursor:pointer}
+.tchip:hover{border-color:var(--gold);border-left-color:var(--fresh-c)}
+.tchip.on{background:var(--gold-dim);border-color:rgba(245,158,11,.5);border-left-color:var(--fresh-c)}
+.tchip.on::before{content:'✓ ';color:var(--gold);font-weight:700}
+.tchip .tname{flex:1}
+.tage{font-size:11px;font-weight:600;color:var(--fresh-c);white-space:nowrap}
+.f-fresh{--fresh-c:var(--legs)}
+.f-due{--fresh-c:var(--gold)}
+.f-stale,.f-never{--fresh-c:var(--red)}
+.tplan{display:flex;flex-direction:column;margin-bottom:16px}
+.tblock{padding:14px 2px 0}
+.tblock-h{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-bottom:10px}
+.tdot{width:10px;height:10px;border-radius:50%;background:var(--fresh-c);flex-shrink:0;margin-right:-6px}
+.tblock-h .tname{font-size:16px;font-weight:600;margin-right:12px}
+.tlink{background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:2px 0}
+.tlink:hover,.tlink.open{color:var(--text)}
+.tdel{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:2px 6px;margin-left:auto}
+.tdel:hover{color:var(--red)}
+.tsets{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tset{display:inline-flex;align-items:center;gap:7px;background:none;border:1.5px solid var(--border);border-radius:999px;color:var(--text);font-size:14px;padding:4px 16px 4px 10px;cursor:pointer;white-space:nowrap}
+.tset:hover{border-color:var(--muted)}
+.tset.current{border-color:var(--gold)}
+.tchk{width:15px;height:15px;flex-shrink:0}
+.tchk circle{fill:var(--muted)}
+.tchk path{fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tset.done .tchk circle{fill:var(--red)}
+.taddset{background:none;border:none;color:var(--red);font-size:14px;font-weight:600;cursor:pointer;padding:4px 6px}
+.taddset:hover{text-decoration:underline}
+.tdrawer{margin-top:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+.tprog{height:2px;background:var(--border);margin-top:14px}
+.tprog div{height:100%;background:var(--red)}
+.tfinish{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.tfinish .logbtn{font-size:14px;padding:9px 18px}
+/* single arm / both arms switch (Program and Today Plan) and today's weight */
+.armsw{display:inline-flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;flex-shrink:0}
+.er .armsw{margin-top:8px}
+.armbtn{background:var(--surface);border:none;color:var(--muted);font-size:12px;font-weight:600;padding:4px 10px;cursor:pointer}
+.armbtn+.armbtn{border-left:1px solid var(--border)}
+.armbtn:hover{color:var(--text)}
+.armbtn.on{background:var(--gold-dim);color:var(--gold)}
+.tarms{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}
+.tarms label{display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:600}
+.tarms input{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:4px 8px;font-size:16px;width:84px}
+.tarms input.tnote{width:170px;max-width:100%}
+.terr{color:var(--gold)}
+
+/* CHART */
+.cc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;overflow-x:auto;margin-bottom:16px}
+.ctitle{font-size:15px;font-weight:700;margin-bottom:4px}
+.clogh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.csub{font-size:13px;color:var(--muted);margin-bottom:18px}
+.cleg{display:flex;gap:18px;margin-top:14px;font-size:13px;flex-wrap:wrap}
+.ldot{width:12px;height:12px;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:5px}
+.ldot.ldash{background:none!important;border:2px dashed}
+/* a legend whose labels pick the lines to show */
+.cleg.lsel{gap:6px 8px;align-items:center}
+.lchip{background:none;border:1px solid transparent;border-radius:6px;color:var(--text);font:inherit;padding:5px 8px;cursor:pointer;text-align:left}
+.lchip.on{border-color:var(--gold);background:var(--gold-dim)}
+.lchip.off{opacity:.45}
+.lreset{padding:5px 10px;font-size:13px}
+.lreset:disabled{opacity:.4;cursor:default}
+.emptychart{font-size:13px;color:var(--muted);text-align:center;padding:30px 0}
+.pgrid{display:flex}
+.pgrid svg{display:block;flex-shrink:0}
+.pgrid-scroll{overflow-x:auto;min-width:0}
+.sdot-sq{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:middle;margin-right:5px}
+
+.dt{width:100%;border-collapse:collapse;font-size:13px}
+.dt th{text-align:left;padding:6px 8px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:600}
+.dt td{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.dt tr:last-child td{border-bottom:none}
+.tm{color:var(--muted)}
+.settings-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow-x:auto}
+.settings-table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+.settings-table th{text-align:left;padding:11px 14px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:600}
+.settings-table td{padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.settings-table tr:last-child td{border-bottom:none}
+.setting-group{color:var(--gold);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.setting-lift{font-weight:700;white-space:nowrap}
+.setting-current{font-weight:600;white-space:nowrap}
+.settings-note{margin-top:12px;font-size:12px;color:var(--muted)}
+.setting-rule{min-width:260px}
+.rule-custom{background:var(--gold-dim);color:var(--gold);font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.rule-edit td{background:var(--surface2)}
+/* the table scrolls sideways on a phone; keep the form in view at the scroller's left edge */
+.rule-edit-box{position:sticky;left:14px;max-width:calc(100vw - 110px)}
+.ruleform{display:flex;flex-wrap:wrap;gap:10px 12px;margin-bottom:12px}
+.ruleform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.ruleform input,.ruleform select{background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:6px 8px;font-size:16px}
+.ruleform input{width:110px}
+.tag-hold{color:var(--red)}.tag-normal{color:var(--legs)}.tag-double{color:var(--gold)}
+.delbtn{background:var(--red-dim);border:1px solid rgba(239,68,68,.4);color:var(--red);width:24px;height:24px;border-radius:5px;cursor:pointer;font-size:12px;font-weight:700;line-height:1;transition:all .15s}
+.delbtn:hover{background:var(--red);color:#fff}
+.delbtn-off,.delbtn-off:hover{background:none;color:var(--red);opacity:.35}
+.savestatus{margin-bottom:16px;padding:8px 12px;border-radius:8px;font-size:13px;background:var(--legs-dim);color:var(--legs);border:1px solid rgba(16,185,129,.35)}
+.logbtn:disabled,.delbtn:disabled,.pbtn:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+.ghform{display:flex;flex-direction:column;gap:10px;max-width:460px}
+.ghform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.ghform input{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px 10px;font-size:16px}
+.ghbtns{display:flex;gap:8px;align-items:center}
+.savestatus-err{background:var(--red-dim);color:var(--red);border-color:rgba(239,68,68,.4)}
+.bwnudge{margin-bottom:16px;padding:10px 12px;border-radius:8px;font-size:13px;background:var(--gold-dim);color:var(--gold);border:1px solid rgba(245,158,11,.35);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bwnudge .bwmsg{flex:1;min-width:180px}
+.bwform{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bwform input{background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:6px 8px;font-size:16px;width:96px}
+.bwform-card{margin-bottom:16px}
+/* exercises added from Settings */
+.cxbox{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:14px}
+.cxsec{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin:2px 0 8px}
+.ruleform input.cxname{width:220px;max-width:100%}
+.ruleform input:disabled{opacity:.55;cursor:not-allowed}
+.ruleform.cxmuscles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 12px}
+.cxmuscles label{flex-direction:row;align-items:center;justify-content:space-between}
+.ruleform.cxmuscles select{font-size:14px;padding:3px 6px}
+.cxproblems{margin:0 0 12px;font-size:13px;color:var(--red)}
+.cxproblems ul{margin:4px 0 0 18px}
+.cxok{color:var(--legs)}
+.cxadd{margin-bottom:14px}
+fieldset.cxfs{border:none;min-width:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div>
+      <h1>Streetlifting · H2 2026 (archive)</h1>
+      <div class="sub">6-session rotation · top set (RPE ≤ 8 to progress) + backoff · isolation progresses after 2 successes in a row</div>
+    </div>
+    <div class="hstats" id="hstats"></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tb active" onclick="showTab('today',this)">Today Plan</button>
+  <button class="tb" onclick="showTab('program',this)">Program</button>
+  <button class="tb" data-tab="chart" onclick="showTab('chart',this)">Chart</button>
+  <button class="tb" onclick="showTab('peak',this)">Peak</button>
+  <button class="tb" onclick="showTab('settings',this)">Settings</button>
+</div>
+
+<main>
+<div id="savestatus" class="savestatus" style="display:none"></div>
+<div id="bwnudge" class="bwnudge" style="display:none"></div>
+
+<!-- PROGRAM -->
+<div id="tab-program" class="tp">
+  <div class="daynote">Tap the backoff/set circles to log what you actually hit, then press Log to advance. Progress is saved to progress.md on GitHub and committed on every log — there are no fixed weeks.</div>
+  <div id="sgrid" class="sgrid"></div>
+</div>
+
+<!-- TODAY PLAN -->
+<div id="tab-today" class="tp active">
+  <div class="cc">
+    <div class="ctitle">Build today's plan</div>
+    <div class="csub">Start from a day preset or tap movements to add them. Colour shows how long since each was last logged: green within a week, amber 1–2 weeks, red longer or never.</div>
+    <div id="todayPresets" class="tpresets"></div>
+    <div id="todayPicker" class="tpicker"></div>
+  </div>
+  <div id="todayPlan"></div>
+</div>
+
+<!-- PEAK -->
+<div id="tab-peak" class="tp">
+  <div class="cc">
+    <div class="ctitle">Competition peak</div>
+    <div class="csub">Plans each main lift from its newest logged top set toward the next competition: triples, then doubles, then top singles, a meet simulation the week before, and three attempts. A top set logged without an RPE is read as RPE 9. Pull-up and dip are estimated on bodyweight + belt (your latest bodyweight). Loads further out are projections (+0.5% a week until the last two weeks); they update every time you log.</div>
+    <div id="peakComp"></div>
+  </div>
+  <div id="peakLifts"></div>
+</div>
+
+<!-- CHART -->
+<div id="tab-chart" class="tp">
+  <div class="cc">
+    <div class="ctitle">Weekly Volume — Sets per Movement Pattern</div>
+    <div class="csub">Working sets per week (Monday to Sunday) for each movement pattern: main lifts count the top set plus backoff sets, accessories and OHP their prescribed sets (a session logged as a hold still counts them: the sets were done, short of the target reps). Darker = fewer sets, empty = none that week. The current week is marked * and is still filling up.</div>
+    <div id="chartHolderPattern"></div>
+    <div class="cleg" id="patternScale"></div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Top Set — Max Weight</div>
+    <div class="csub">Pull-up / Dip: added belt weight only (bodyweight fluctuates, so it's excluded) · Squat: top-set bar weight · plotted from your logged sessions</div>
+    <div id="chartHolderTop"></div>
+    <div class="cleg lsel" id="legendTop"></div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Volume — Backoff + Accessories</div>
+    <div class="csub">Main lifts: backoff load × reps × backoff sets completed. Accessories: working load × reps × sets completed. One number for how much work each movement did that session</div>
+    <div id="chartHolderVol"></div>
+    <div class="cleg lsel" id="legendVol"></div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Cardio</div>
+    <div class="csub">Distance and time per week, last 8 weeks. Add Cardio to Today Plan to log a session.</div>
+    <div id="cardioEmpty" class="emptychart">No cardio logged yet.</div>
+    <table class="dt" id="cardioTable">
+      <thead><tr><th>Week of</th><th>Distance</th><th>Time</th><th>Sessions</th></tr></thead>
+      <tbody id="cardiotbody"></tbody>
+    </table>
+  </div>
+  <div class="cc">
+    <div class="clogh"><div class="ctitle">Session Log</div>
+      <button class="pbtn" id="logToggle" aria-expanded="false" aria-controls="logBody" onclick="toggleSessionLog()">Expand</button></div>
+    <div class="csub">Every logged session, most recent first</div>
+    <div id="logBody" hidden>
+      <table class="dt">
+        <thead><tr><th>Date</th><th>Exercise</th><th>Result</th><th>Outcome</th><th></th></tr></thead>
+        <tbody id="logtbody"></tbody>
+      </table>
+      <div id="logempty" class="emptychart" style="display:none">No sessions logged yet.</div>
+    </div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Bodyweight</div>
+    <div class="csub">Morning bodyweight, one entry per day (logging again the same day replaces it) · u74 class limit shown as the red line</div>
+    <div class="bwform bwform-card"><input id="bwInputCard" type="number" inputmode="decimal" step="0.05" min="20" max="300" placeholder="kg"><button class="logbtn bwbtn" onclick="logBodyweight('bwInputCard')">Log today's bodyweight</button></div>
+    <div id="chartHolderBw"></div>
+    <table class="dt" style="margin-top:14px">
+      <thead><tr><th>Date</th><th>Bodyweight</th><th>Change</th><th></th></tr></thead>
+      <tbody id="bwtbody"></tbody>
+    </table>
+  </div>
+  <button class="pbtn resetbtn" onclick="resetAll()">Reset all progress</button>
+</div>
+
+<!-- SETTINGS -->
+<div id="tab-settings" class="tp">
+  <div class="cc">
+    <div class="ctitle">Lift Settings</div>
+    <div class="csub">Current working prescriptions and progression rules, one per movement and variant. Loads update as you log sessions. Edit a rule to switch between a top set + backoff and straight sets, linear and double progression, or change its increments, rep cap and backoff; each change is a commit to progress.md, shared by every device.</div>
+    <div id="settingsTable"></div>
+    <div class="settings-note">Weighted pull-up and dip loads are added belt weight. Squat load is bar weight.</div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Your exercises</div>
+    <div class="csub">Add an exercise to the program: its name (also its session-log name), day, type, movement pattern and load kind, its progression rule and its starting working set are all required; muscles are optional. It then shows on the Program tab, Today Plan, presets, Chart and Sync to Notes like the program's own movements. Edit changes its details and rule; Retire hides it from the program but keeps its log and stats (Restore brings it back); Delete is only possible while it has no logged sessions. Each change is a commit to progress.md.</div>
+    <div id="customCard"></div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">Bodyweight reminder</div>
+    <div class="csub">Show a reminder at the top of the page when bodyweight hasn't been logged for this many days. 0 turns it off. Kept on this device.</div>
+    <div class="bwform"><input id="bwRemindDays" type="number" inputmode="numeric" min="0" max="90" step="1"><button class="pbtn" onclick="saveBwRemindDays()">Save</button></div>
+  </div>
+  <div class="cc">
+    <div class="ctitle">GitHub sync</div>
+    <div class="csub">Progress is read from and committed to progress.md on the <b>data</b> branch of this
+      repository (the site itself is served from <b>main</b>). Logging needs a fine-grained token with
+      <b>Contents: Read and write</b> on this repository only. It is kept in this browser on this device,
+      never in the repo.</div>
+    <div class="ghform">
+      <label>Repository <input id="ghRepo" autocomplete="off" spellcheck="false"></label>
+      <label>Token <input id="ghToken" type="password" autocomplete="off" spellcheck="false"></label>
+      <div class="ghbtns">
+        <button class="logbtn" onclick="saveGhSettings()">Save &amp; reload</button>
+        <button class="pbtn" id="ghForget" onclick="forgetGhToken()">Forget token</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script src="../progress.js"></script>
+<script src="../movements.js"></script>
+<script src="../rules.js"></script>
+<script src="../plan.js"></script>
+<script src="../volume.js"></script>
+<script src="../chart-select.js"></script>
+<script src="../peak.js"></script>
+<script>
+/* name of the one-time Apple Shortcut (created manually in Shortcuts.app) that
+   replaces the "Q2 2026 Training" note's body with whatever text we pass it */
+const NOTE_SHORTCUT_NAME = 'Update Training Note';
+
+
+const DEFAULT_STATE = {
+  pullup:       {weight:15, reps:3},
+  latpulldown:  {weight:11.25, reps:20, sets:2},
+  invertedrow:  {weight:20, reps:14, sets:2},
+  bicepcurl:    {weight:10, reps:17, sets:2},
+  facepull:     {weight:15, reps:13, sets:2},
+  dip:          {weight:20, reps:3},
+  ohp:          {weight:45, reps:5, sets:3},
+  shoulderfly:  {weight:10, reps:15, sets:2},
+  chestfly:     {weight:5, reps:8, sets:2},
+  tricepext:    {weight:10, reps:17, sets:2},
+  squat:        {weight:100, reps:3},
+  frontsquat:   {weight:22.5, reps:20, sets:2},
+  pullhold:     {weight:0, reps:3, sets:3},
+  latprayer:    {weight:10, reps:10, sets:2},
+  /* the other variant of six accessories and the front squat (movements.js ARM_VARIANTS). When progress.md has no
+     row for one yet, mergeState() starts it from its sibling's live working set instead. */
+  invertedrowboth:   {weight:40, reps:14, sets:2},
+  latpulldownboth:   {weight:22.5, reps:20, sets:2},
+  bicepcurlboth:     {weight:20, reps:17, sets:2},
+  shoulderflysingle: {weight:6.25, reps:15, sets:2},
+  chestflyboth:      {weight:10, reps:8, sets:2},
+  tricepextsingle:   {weight:5, reps:17, sets:2},
+  frontsquatsingle:  {weight:11.25, reps:10, sets:2},
+};
+/* start loads that aren't half / double the sibling's (the user's shoulder fly is 12.5 kg with both arms, 6.25 kg single) */
+const VARIANT_START_KG = {shoulderflysingle:6.25};
+/* start reps that aren't the sibling's (a lunge / split squat isn't 20 per leg) */
+const VARIANT_START_REPS = {frontsquatsingle:10};
+
+/* Progress lives in progress.md on the repo's `data` branch and is read and written through
+   the GitHub contents API (progress.js), so every save is a commit there; `main` (which Pages
+   serves) is never written by the page. PROGRESS_SHA is the file's blob sha when loaded; GitHub
+   refuses a save made against a stale sha (another device or tab, or a hand edit), and the page
+   then reloads. Writing needs a token, kept per device. */
+const GH_DEFAULTS = {repo:'kabulDasa/training', branch:'data', path:'progress.md', token:''};
+const REPO_RE = /^[\w.-]+\/[\w.-]+$/;
+/* only the repo and token are per-device settings. Configs saved before the move to `data`
+   also hold branch 'main' and path, which are ignored so those devices switch over. */
+function loadGhConfig(){
+  let saved = {};
+  try{ saved = JSON.parse(localStorage.getItem('q2_github') || '{}') || {}; }catch(_){}
+  const cfg = {...GH_DEFAULTS};
+  if(typeof saved.repo === 'string' && REPO_RE.test(saved.repo)) cfg.repo = saved.repo;
+  if(typeof saved.token === 'string') cfg.token = saved.token;
+  return cfg;
+}
+let GH = loadGhConfig();
+/* archived 2027-01-02: always read-only, so the H2 log and working sets can't be changed or reset from here */
+let READONLY = true;
+let PROGRESS_SHA = null;
+let SAVE_CHAIN = Promise.resolve();
+
+function store(){
+  const [owner, repo] = GH.repo.split('/');
+  return Progress.makeStore({owner, repo, branch:GH.branch, path:GH.path, token:GH.token});
+}
+
+/* ---------- progression rules (rules.js) ----------
+   RULES_STORED is progress.md's Progression rules table as loaded: rows only for movements whose
+   rule differs from the default, possibly hand-edited. RULES is the rule in force for every key; a
+   stored rule that doesn't make sense is ignored (default used, reason in RULE_ERRORS) but kept in
+   the file as it is until it is edited or reset from Settings. */
+let RULES_STORED = {};
+let RULES = {}, RULE_ERRORS = {};
+function setRules(stored){
+  RULES_STORED = stored;
+  ({rules: RULES, errors: RULE_ERRORS} = Rules.effective(stored));
+}
+setRules({});
+function ruleOf(key){ return RULES[key] || Rules.DEFAULT_RULES[key] || Rules.CUSTOM_FALLBACK; }
+
+/* ---------- exercises added from Settings (custom movements) ----------
+   CUSTOM is progress.md's Custom movements table as loaded or edited here, kept as it is (an entry
+   the page can't use, e.g. a hand edit whose name clashes, stays in the file; CUSTOM_ERRORS says
+   why it is ignored). setCustom registers the usable ones with movements.js, so movementsFor(),
+   EXERCISE_KEY, the weekly volume and rules.js (their rule is always stored) include them. */
+let CUSTOM = [];
+let CUSTOM_ERRORS = {};
+function setCustom(list){
+  CUSTOM = list;
+  ({errors: CUSTOM_ERRORS} = Movements.setCustom(list));
+  setRules(RULES_STORED);
+}
+/* a custom movement's working set when progress.md has no row for it (a save from Q2-2026.html
+   drops rows it doesn't know): Settings flags it so it can be set with Edit */
+const CUSTOM_STATE_FALLBACK = {weight:0, reps:8, sets:3};
+
+function mergeState(s){
+  /* per-field merge, so a blank cell in a hand-edited progress.md falls back to the default. A
+     top-set lift's reps are its top-set reps (its rule's double progression can move them), so
+     they come from progress.md like any other field. */
+  const merged = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  Object.keys(merged).forEach(k=>{ if(s[k]) Object.assign(merged[k], s[k]); });
+  /* an arm variant never logged has no row yet: start it from the other variant's working set
+     (same reps and sets, about half or double the load); its first save adds the row */
+  Object.keys(merged).forEach(k=>{
+    const m = Movements.MOVEMENTS[k];
+    if(m && m.variantOf && !s[k] && s[m.variantOf]) merged[k] = Plan.seedVariant(merged[m.variantOf], m.arms, VARIANT_START_KG[k], VARIANT_START_REPS[k]);
+  });
+  /* exercises added from Settings (retired ones too: undo and Restore need their working set). An
+     entry movements.js ignored keeps its row as it is, so a save doesn't drop it. */
+  MISSING_STATE = new Set();
+  Movements.customKeys().forEach(k=>{
+    if(!s[k]) MISSING_STATE.add(k);
+    merged[k] = {...(s[k] || CUSTOM_STATE_FALLBACK)};
+  });
+  CUSTOM.forEach(c=>{ if(!merged[c.key] && s[c.key]) merged[c.key] = {...s[c.key]}; });
+  /* fill what each rule needs that the working set lacks (reps and sets after a switch to straight sets) */
+  Object.keys(merged).forEach(k=>{ if(Object.hasOwn(Movements.MOVEMENTS, k)) merged[k] = Rules.fitState(ruleOf(k), merged[k]); });
+  return merged;
+}
+let MISSING_STATE = new Set();
+let STATE = mergeState({});
+let HISTORY = [];
+let BODYWEIGHT = [];  /* [{date:'YYYY-MM-DD', kg}], oldest first */
+let COMPETITIONS = [];  /* [{date:'YYYY-MM-DD', name}], progress.md's Competitions table */
+
+function showStatus(msg, isError){
+  const el = document.getElementById('savestatus');
+  el.textContent = msg;
+  el.className = 'savestatus' + (isError ? ' savestatus-err' : '');
+  el.style.display = msg ? 'block' : 'none';
+}
+function readonlyNote(){
+  return 'Archived H2 2026 program, read-only.';
+}
+async function loadProgress(){
+  try{
+    const {data, sha} = await store().load();
+    setRules({...(data.rules || {})});
+    setCustom((data.custom || []).map(c=>({...c, muscles:{...c.muscles}})));
+    STATE = mergeState(data.state);
+    HISTORY = data.history.filter(h=>!/^Complex [AB]$/.test(h.exercise));  /* not the Q1 2027 complexes */
+    BODYWEIGHT = data.bodyweight || [];
+    COMPETITIONS = data.competitions || [];
+    PROGRESS_SHA = sha;
+    showStatus(readonlyNote());
+  }catch(e){
+    showStatus(`Could not load ${GH.path} from ${GH.repo} (${GH.branch}): ${e.message}`, true);
+    throw e;
+  }
+}
+/* Commit STATE + HISTORY as progress.md. Saves run one after another so each sends the
+   sha returned by the previous one. message becomes the commit message; by default it
+   describes the most recent log entry. Resolves to true once this save is committed. */
+function saveState(message){
+  if(!message){
+    const h = HISTORY[HISTORY.length-1];
+    message = h ? `Log ${h.exercise}: ${h.result}` : 'Update progress';
+  }
+  /* snapshot now: later logs may change STATE before this save runs */
+  const snap = JSON.parse(JSON.stringify({state:STATE, history:HISTORY, bodyweight:BODYWEIGHT, rules:RULES_STORED, custom:CUSTOM, competitions:COMPETITIONS}));
+  SAVE_CHAIN = SAVE_CHAIN.then(async ()=>{
+    if(READONLY) throw new Error('no GitHub token (Settings)');
+    if(PROGRESS_SHA===null) throw new Error('progress not loaded');
+    if(PROGRESS_SHA==='conflict') return false;  /* reload pending */
+    showStatus('Saving…');
+    try{
+      PROGRESS_SHA = await store().save(snap, PROGRESS_SHA, message);
+    }catch(e){
+      if(!(e instanceof Progress.ConflictError)) throw e;
+      PROGRESS_SHA = 'conflict';  /* skip any saves still queued behind this one */
+      alert('progress.md changed on GitHub since this page loaded (another device, tab or a hand edit). Reloading — log that set again.');
+      location.reload();
+      return false;
+    }
+    showStatus('Saved · committed to ' + GH.repo + ' (' + GH.branch + ')');
+    setTimeout(()=>{ if(document.getElementById('savestatus').textContent.startsWith('Saved ·')) showStatus(''); }, 3000);
+    return true;
+  }).catch(e=>{
+    showStatus('NOT saved: ' + e.message + '. Reload before logging more.', true);
+    return false;
+  });
+  return SAVE_CHAIN;
+}
+/* log/undo/reset buttons only work with a token */
+function applyReadonly(){
+  document.querySelectorAll('#sgrid .logbtn, #todayFinish, #logtbody .delbtn, .resetbtn, .bwbtn, #bwtbody .delbtn, .rulebtn, fieldset.cxfs, #peakComp button').forEach(b=>{ b.disabled = READONLY; });
+}
+
+/* ---------- GitHub settings panel ---------- */
+function renderGhSettings(){
+  document.getElementById('ghRepo').value = GH.repo;
+  document.getElementById('ghToken').value = '';
+  document.getElementById('ghToken').placeholder = GH.token ? 'saved on this device — paste to replace' : 'github_pat_…';
+  document.getElementById('ghForget').style.display = GH.token ? '' : 'none';
+}
+function saveGhSettings(){
+  const repo = document.getElementById('ghRepo').value.trim();
+  const token = document.getElementById('ghToken').value.trim();
+  if(!REPO_RE.test(repo)){ alert('Repository must look like owner/name'); return; }
+  writeGhConfig({repo, token: token || GH.token});
+}
+function forgetGhToken(){
+  if(!confirm('Remove the GitHub token from this device? Logging stops until you add one again.')) return;
+  writeGhConfig({repo: GH.repo, token:''});
+}
+function writeGhConfig(cfg){
+  try{ localStorage.setItem('q2_github', JSON.stringify({repo: cfg.repo, token: cfg.token})); }
+  catch(_){ alert('This browser blocks storage, so the token can\'t be kept (private browsing?).'); return; }
+  location.reload();
+}
+
+/* ---------- sync current Day 1-3 state to the Notes app via Shortcuts ---------- */
+/* one variant's prescription under its rule: "top set +25 kg x 3 | backoff +20 kg x 5 (target 2 sets)"
+   or "12.5 kg x 15 x 2 sets" */
+function noteText(key){
+  const s = STATE[key], ws = Plan.workingSets(key, s, ruleOf(key));
+  if(ws.top) return `top set ${loadText(key, s.weight)} x ${ws.top.reps} | backoff ${loadText(key, ws.sets[0].load)} x ${ws.sets[0].reps} (target ${ws.target} sets)`;
+  return `${loadText(key, s.weight)} x ${s.reps} x ${s.sets} sets`;
+}
+/* "single arm 6.25 kg x 15 x 2 sets | both arms 12.5 kg x 15 x 2 sets" for a movement with arm variants */
+function armsNoteText(base){
+  return ['single','both'].map(a=>`${Movements.limbLabels(base)[a]} ${noteText(Movements.ARM_VARIANTS[base][a])}`).join(' | ');
+}
+function buildNotesText(){
+  const lines = [`Q2 2026 Training — synced ${new Date().toLocaleString()}`];
+  Plan.DAYS.forEach((day,i)=>{
+    lines.push('', `Day ${i+1} — ${Movements.DAYS[day]}`);
+    Movements.movementsFor(day).forEach(base=>
+      lines.push(`${Movements.familyName(base)} — ${Movements.variantsOf(base) ? armsNoteText(base) : noteText(base)}`));
+  });
+  return lines.join('\n');
+}
+function syncToNotes(){
+  const url = 'shortcuts://run-shortcut?name=' + encodeURIComponent(NOTE_SHORTCUT_NAME)
+    + '&input=text&text=' + encodeURIComponent(buildNotesText());
+  window.location.href = url;
+}
+
+function round2(x){ return Math.round(x*100)/100; }
+function fmt(v){ return round2(v).toFixed(2).replace(/\.?0+$/,''); }
+
+/* ---------- pending taps (persisted per exercise, cleared on log) ---------- */
+function getPending(uid, len){
+  let raw = [];
+  try{ raw = JSON.parse(localStorage.getItem('q2_pend_'+uid) || '[]'); }catch(_){}
+  return Array.from({length:len}, (_,i)=>!!(Array.isArray(raw) && raw[i]));
+}
+function setPending(uid, arr){ localStorage.setItem('q2_pend_'+uid, JSON.stringify(arr)); }
+function clearPending(uid){ localStorage.removeItem('q2_pend_'+uid); }
+function togglePending(e, uid, idx, len){
+  e.stopPropagation();
+  const arr = getPending(uid, len);
+  arr[idx] = !arr[idx];
+  setPending(uid, arr);
+  render();
+}
+function countDone(uid, len){ return getPending(uid, len).filter(Boolean).length; }
+
+/* ---------- outcome badge (the outcome is Rules.outcome of the ticked sets and the top-set RPE) ---------- */
+function outcomeBadge(outcome, holdLabel, normalLabel, doubleLabel, onceLabel){
+  if(outcome==='hold')   return `<span class="eout eout-miss">↺ ${holdLabel}</span>`;
+  if(outcome==='once')   return `<span class="eout eout-ok">½ ${onceLabel}</span>`;
+  if(outcome==='double') return `<span class="eout eout-bonus">⚡ ${doubleLabel}</span>`;
+  return `<span class="eout eout-ok">✓ ${normalLabel}</span>`;
+}
+
+/* called before advance(), so before is the working set this log replaces (what undo restores) */
+function pushHistory(exercise, result, outcome, weight, volume){
+  HISTORY.push({
+    date:new Date().toISOString(), exercise, result, outcome,
+    weight: weight!=null ? weight : null,
+    volume: volume!=null ? volume : null,
+    before: keyOf(exercise) ? {...STATE[keyOf(exercise)]} : null,
+  });
+}
+
+/* ---------- exercise key <-> display-name map, and shared progression math ----------
+   advance() is the single source of truth for how an outcome mutates an exercise's
+   state. Every recordXxx() calls it AFTER recording history (so history reflects what was
+   actually performed, and the entry's before holds the working set it replaced). Each
+   exercise key's log entries form a stack — only the most recent entry for a key can be
+   popped (see popLatest()), which puts back that entry's before. Older entries are
+   immutable; you can't rewrite history out of order. Dumbbell Row replaced Inverted Row
+   and shares its key, so the two names are one stack. Arm variants are separate keys, so each
+   variant is its own stack (e.g. 'Shoulder Fly' and 'Shoulder Fly (single arm)'). */
+const EXERCISE_KEY = {
+  'Pull-up':'pullup', 'Lat Pulldown':'latpulldown', 'Inverted Row':'invertedrow', 'Dumbbell Row':'invertedrow', 'Bicep Curl':'bicepcurl',
+  'Face Pull':'facepull',
+  'Dip':'dip', 'OHP':'ohp', 'Shoulder Fly':'shoulderfly', 'Chest Fly':'chestfly', 'Tricep Extension':'tricepext',
+  'Squat':'squat', 'Front Squat':'frontsquat', 'Cardio':'cardio', 'Pull-Up Hold':'pullhold', 'Lat Prayer':'latprayer',
+  'Dumbbell Row (both arms)':'invertedrowboth', 'Lat Pulldown (both arms)':'latpulldownboth', 'Bicep Curl (both arms)':'bicepcurlboth',
+  'Shoulder Fly (single arm)':'shoulderflysingle', 'Chest Fly (both arms)':'chestflyboth', 'Tricep Extension (single arm)':'tricepextsingle',
+  'Lunge / Split Squat':'frontsquatsingle',
+};
+/* each variant has its own working set s and its own rule (rules.js; Settings can change it) */
+function advance(key, outcome, s){ Rules.advance(ruleOf(key), outcome, s); }
+/* isolation movements (the program's and added ones) progress only after two successes in a row */
+function isIsolation(key){ return Movements.MOVEMENTS[Movements.baseOf(key)].category==='isolation'; }
+function lastLog(key){
+  for(let i=HISTORY.length-1;i>=0;i--) if(keyOf(HISTORY[i].exercise)===key) return HISTORY[i];
+  return null;
+}
+/* a session's outcome: the rule's (Rules.outcome), held to 'once' for isolation work that hasn't
+   succeeded twice in a row. done = the working set as done today (effState). */
+function outcomeOf(key, n, target, rpe, done){
+  const o = Rules.outcome(ruleOf(key), n, target, rpe);
+  return isIsolation(key) ? Rules.confirmTwice(o, lastLog(key), done) : o;
+}
+/* the program's log names, then the exercises added from Settings (movements.js registers their names) */
+function keyOf(exercise){
+  if(Object.hasOwn(EXERCISE_KEY, exercise)) return EXERCISE_KEY[exercise];
+  const k = Object.hasOwn(Movements.EXERCISE_KEY, exercise) ? Movements.EXERCISE_KEY[exercise] : null;
+  return Movements.isCustom(k) ? k : null;
+}
+function latestIndexFor(key){
+  for(let i=HISTORY.length-1;i>=0;i--) if(keyOf(HISTORY[i].exercise)===key) return i;
+  return -1;
+}
+const NO_UNDO = 'Logged before the page recorded the working set each log replaces, so it can\'t be undone here. '
+  + 'To undo it, delete the row in progress.md and set the load under Current working sets by hand.';
+function popLatest(idx){
+  const h = HISTORY[idx];
+  const key = h && keyOf(h.exercise);
+  if(!key || latestIndexFor(key)!==idx) return;
+  /* cardio has no working set to put back */
+  const cardio = Movements.isCardio(key);
+  if(!cardio && !h.before){ alert(NO_UNDO); return; }
+  if(!confirm(cardio ? `Remove the most recent ${h.exercise} log (${h.result})?` : `Remove the most recent ${h.exercise} log and revert its working set to before that session?`)) return;
+  HISTORY.splice(idx,1);
+  if(!cardio) Object.assign(STATE[key], h.before);
+  saveState(`Undo latest ${h.exercise} log`);
+  clearPending(key);
+  render();
+  renderChart();
+}
+
+/* ================= PROGRAM CARDS =================
+   One card per movement, laid out by its rule: a top-set lift shows its top set and backoff boxes,
+   warm-ups and the backoff taps (past the target = bonus); straight sets show sets × reps and one
+   tap per set. The outcome badge and the rule line in the cues come from the rule too. */
+function tapRow(uid, len, target, label){
+  const done = getPending(uid, len);
+  const btns = Array.from({length:len},(_,i)=>{
+    const cls = 'eset' + (i>=target ? ' eset-bonus' : '') + (done[i] ? ' done' : '');
+    return `<button class="${cls}" onclick="togglePending(event,'${uid}',${i},${len})">${i+1}</button>`;
+  }).join('');
+  return `<div class="taprow-wrap"><div class="taplabel">${label} completed (target ${target})</div><div class="esets">${btns}</div></div>`;
+}
+
+/* per movement: badge and form cues (the rule's own line is added from the rule); after = cues
+   that go below the rule line */
+const BADGES = {isf:'<span class="b-isf">ISF · Main</span>', aux:'<span class="b-aux">Aux</span>', acc:'<span class="b-acc">Acc</span>'};
+const CARD = {
+  pullup: {badge:'isf', cues:['Dead hang start, arms fully extended — no shrug', 'Chin clearly above bar, return to full dead hang every rep']},
+  latpulldown: {badge:'acc', cues:['Full stretch at top, drive elbow down and back, squeeze at bottom', 'Keep torso still — no torso rotation to move the weight']},
+  invertedrow: {badge:'acc', cues:['Brace your torso and row the dumbbell toward your hip with control', 'Complete both sets at the prescribed reps before progressing']},
+  bicepcurl: {badge:'acc', cues:['Elbows pinned at sides, no swing or shoulder drive', 'Full extension at bottom, squeeze at top']},
+  facepull: {badge:'acc', cues:['Rope to the face with elbows high, rotate out so the hands finish beside the ears', 'Pause and squeeze the rear delts, control the return — shoulder health first']},
+  dip: {badge:'isf', cues:['Full lockout start, shoulders clearly below elbows at bottom', 'Full lockout at top — no partial reps']},
+  ohp: {badge:'aux', cues:['Grip just outside shoulder width, brace before pressing', 'Full lockout at top, lower under control']},
+  shoulderfly: {badge:'acc', cues:['Slight elbow bend held constant, raise to shoulder height', 'Lead with elbows, controlled lowering — no swing']},
+  chestfly: {badge:'acc', cues:['Soft elbow held constant through the arc', 'Stretch the chest at the back, squeeze across the body, square hips — no torso twist']},
+  tricepext: {badge:'acc', cues:['Elbows fixed and tucked, full stretch at bottom', 'Full lockout at top without flaring elbows out']},
+  pullhold: {badge:'aux', cues:['Pull to chin over bar and hold the top for 3 s, shoulders down — each rep is a hold', 'Start at bodyweight; add 1.25 kg when all 3 × 3 are solid']},
+  latprayer: {badge:'acc', cues:['Straight-ish arms, hinge forward and sweep the cable to your thighs', 'Feel the lats, not the triceps; control the stretch back up']},
+  squat: {badge:'isf', cues:['ISF standard: hip crease below top of knee'], after:['If lower back fatigue ≥ 7/10 → reduce backoff volume or skip']},
+  frontsquat: {badge:'aux', cues:['Keep elbows high, brace before each rep, and maintain an upright torso'],
+    singleCues:['Torso upright, front knee tracking over the toes; lower the back knee under control']},
+};
+
+/* an added exercise's card: Aux badge for a big compound, Acc otherwise, and general cues */
+function cardOf(base){
+  if(Object.hasOwn(CARD, base)) return CARD[base];
+  const m = Movements.MOVEMENTS[base];
+  return {badge: m.category==='compound' ? 'aux' : 'acc', cues:['Added exercise: controlled reps through the full range of motion', 'Same load and form every set before progressing']};
+}
+
+/* ================= ARM VARIANTS =================
+   Lat pulldown, dumbbell row and bicep curl (Pull), shoulder fly, chest fly and tricep extension (Push)
+   can each be done single arm or both arms, and the front squat both legs or single leg (Lunge / Split
+   Squat). Each variant is its own key with its own working set,
+   rule, taps, log name and undo stack (movements.js ARM_VARIANTS); one card per movement shows the
+   variant picked on this device, and the switch on it (or on its Today Plan card) changes that pick.
+   Today's weight can be edited on the Today Plan card: it is kept on this device until the movement
+   is logged, then becomes that variant's working weight (the log's before keeps the old one, so undo
+   puts it back). */
+function getArms(base){
+  let a = null;
+  try{ a = localStorage.getItem('h2_arms_'+base); }catch(_){}
+  return a==='single' || a==='both' ? a : Movements.MOVEMENTS[base].arms;
+}
+/* the key to show and log for a movement: its picked arm variant, or itself without variants */
+function activeKey(base){
+  const v = Movements.variantsOf(base);
+  return v ? v[getArms(base)] : base;
+}
+/* pick a variant: the Program card and a planned movement switch to it */
+function setArms(base, arms){
+  try{ localStorage.setItem('h2_arms_'+base, arms); }catch(_){}
+  const key = Movements.ARM_VARIANTS[base][arms];
+  setPlan(getPlan().map(k=>Movements.baseOf(k)===base ? key : k));
+}
+function armSwitch(base){
+  const cur = getArms(base);
+  const labels = Movements.limbLabels(base), cap = t=>t[0].toUpperCase()+t.slice(1);
+  return `<div class="armsw" role="group" aria-label="${labels===Movements.ARMS?'Arms':'Legs'}">${['single','both'].map(a=>
+    `<button class="armbtn${a===cur?' on':''}" aria-pressed="${a===cur}" onclick="setArms('${base}','${a}')">${cap(labels[a])}</button>`).join('')}</div>`;
+}
+/* today's weight for a variant, edited on its Today Plan card (null = the working weight). Kept
+   as {w, date} and ignored on any other day, so a weight entered for a session that was never
+   logged can't override a newer working weight later */
+function getTodayWeight(key){
+  let v = null;
+  try{ v = JSON.parse(localStorage.getItem('h2_wt_'+key)); }catch(_){}
+  const n = v && v.date===localDate() ? Number(v.w) : NaN;
+  return Number.isFinite(n) && n>0 && n<500 ? n : null;
+}
+function setTodayWeight(key, value){
+  const n = round2(Number(value));
+  if(!(n>0 && n<500)){ alert('Enter a weight in kg, e.g. 12.5'); render(); return; }
+  try{
+    if(n===STATE[key].weight) localStorage.removeItem('h2_wt_'+key);
+    else localStorage.setItem('h2_wt_'+key, JSON.stringify({w:n, date:localDate()}));
+  }catch(_){}
+  render();
+}
+/* the working set as done today: the working set with today's weight, if one was entered */
+function effState(key){
+  const w = Movements.variantsOf(key) ? getTodayWeight(key) : null;
+  return w==null ? STATE[key] : {...STATE[key], weight:w};
+}
+/* a movement's Program card (base = the movement; a movement with arm variants shows the picked one) */
+function renderMovement(base){
+  const key = activeKey(base), s = effState(key), rule = ruleOf(key), c = cardOf(base);
+  const ws = Plan.workingSets(key, s, rule);
+  const outcome = outcomeOf(key, countDone(key, ws.sets.length), ws.target, getRpe(key), s);
+  const edited = s.weight!==STATE[key].weight;
+  const load = kg=>loadText(key, kg);
+  const wus = Plan.warmups(key, s);
+  const top = ws.top ? `<div class="loadrow">
+      <div class="loadbox loadbox-top"><div class="loadlabel">Top set${edited?' · today':''}</div><div class="loadval">${load(s.weight)} × ${ws.top.reps}</div></div>
+      ${ws.top.hold ? `<div class="loadbox loadbox-top"><div class="loadlabel">Then hold</div><div class="loadval">${load(s.weight)} · ${ws.top.hold}</div></div>` : ''}
+      <div class="loadbox loadbox-backoff"><div class="loadlabel">Backoff · ${fmt(rule.backoffPct)}%</div><div class="loadval">${load(ws.sets[0].load)} × ${ws.sets[0].reps}</div></div>
+    </div>
+    ${wus.length ? `<div class="ewu"><span class="ewu-label">Warm-up</span>${wus.map(w=>`<span class="ewu-set">${load(w.load)}${w.cue ? ` · ${w.cue}` : ''}</span>`).join('<span class="ewu-arr"> → </span>')}</div>` : ''}
+    ${rpeHtml(key)}` : '';
+  const scheme = ws.top ? '' : `<div class="eload"><div class="escheme">${s.sets} × ${s.reps}</div><div class="eweight">${load(s.weight)}${edited?' today':''}</div></div>`;
+  const single = getArms(base)==='single' && Movements.variantsOf(base), limb = Movements.limbLabels(base)===Movements.ARMS ? 'arm' : 'leg';
+  const cues = (single ? [`One ${limb} at a time; sets and reps are per ${limb}`] : []).concat(single && c.singleCues || c.cues);
+  const ruleLines = [Rules.backoffText(rule), Rules.describe(rule),
+    isIsolation(key) ? 'Isolation: progress only after two successful sessions in a row at the same weight and reps.' : ''].filter(Boolean);
+  return `<div class="er" id="er-${base}">
+    <div class="etop" onclick="tx('cues-${base}')">
+      <div class="ename">${esc(Movements.variantName(key))}${BADGES[c.badge]}</div>
+      ${scheme}
+    </div>
+    ${Movements.variantsOf(base) ? armSwitch(base) : ''}
+    ${top}
+    ${tapRow(key, ws.sets.length, ws.target, ws.top ? 'Backoff sets' : 'Sets')}
+    <div class="logrow">
+      <button class="logbtn" onclick="logOne('${key}')">Log &amp; advance</button>
+      <div class="eoutcome">${outcomeBadge(outcome, Rules.nextText(rule,'hold',s,load), Rules.nextText(rule,'normal',s,load), Rules.nextText(rule,'double',s,load), Rules.nextText(rule,'once',s,load))}</div>
+    </div>
+    <div class="ecues" id="cues-${base}"><ul class="cl">
+      ${cues.map(t=>`<li><span>${t}</span></li>`).join('')}
+      ${ruleLines.map(t=>`<li>${esc(t)}</li>`).join('')}
+      ${(c.after || []).map(t=>`<li>${t}</li>`).join('')}
+    </ul></div>
+  </div>`;
+}
+/* record one movement (history + advance + clear taps) without saving, so a single Log and Finish
+   today's workout share the same progression. key is the variant; a weight entered for today is
+   logged and becomes its working weight. Top-set lifts log the backoff volume of the ticked sets;
+   straight sets log all the prescribed sets (a hold still did them, short of the target reps). The
+   Weight column (top-set chart, Records) is kept for everything but dumbbell/cable accessories. */
+function recordMovement(key){
+  const s = STATE[key], rule = ruleOf(key), done = effState(key);
+  const ws = Plan.workingSets(key, done, rule);
+  const n = countDone(key, ws.sets.length);
+  const rpe = ws.top ? getRpe(key) : null;
+  const outcome = outcomeOf(key, n, ws.target, rpe, done);
+  const volume = ws.top ? round2(ws.sets[0].load * ws.sets[0].reps * n) : round2(done.weight * done.reps * done.sets);
+  const weight = ws.top || Plan.kindOf(key)!=='accessory' ? done.weight : null;
+  pushHistory(histName(key), Plan.resultText(key, done, rule, n, rpe), outcome, weight, volume);
+  s.weight = done.weight;
+  advance(key, outcome, s);
+  clearPending(key);
+}
+
+/* every key that can be logged -> its recorder */
+const RECORD = Object.fromEntries(Object.keys(Rules.DEFAULT_RULES).map(k=>[k, recordMovement]));
+const HISTORY_NAME = {
+  pullup:'Pull-up', latpulldown:'Lat Pulldown', invertedrow:'Dumbbell Row', bicepcurl:'Bicep Curl', facepull:'Face Pull',
+  dip:'Dip', ohp:'OHP', shoulderfly:'Shoulder Fly', chestfly:'Chest Fly', tricepext:'Tricep Extension',
+  squat:'Squat', frontsquat:'Front Squat', pullhold:'Pull-Up Hold', latprayer:'Lat Prayer',
+  latpulldownboth:'Lat Pulldown (both arms)', invertedrowboth:'Dumbbell Row (both arms)', bicepcurlboth:'Bicep Curl (both arms)',
+  shoulderflysingle:'Shoulder Fly (single arm)', chestflyboth:'Chest Fly (both arms)', tricepextsingle:'Tricep Extension (single arm)',
+  frontsquatsingle:'Lunge / Split Squat',
+};
+/* the session-log name a key logs under: the program's, or an added exercise's own name */
+function histName(key){ return HISTORY_NAME[key] || Movements.MOVEMENTS[key].name; }
+/* can be planned and logged: the program's movements and the added exercises not retired */
+function isLoggable(key){
+  return Object.hasOwn(RECORD, key) || Movements.isCardio(key) || (Movements.isCustom(key) && !Movements.MOVEMENTS[key].retired);
+}
+function logOne(key){
+  if(!isLoggable(key)) return;
+  recordMovement(key);
+  clearTodayExtras(key);
+  saveState();
+  render();
+}
+
+/* ================= TODAY PLAN =================
+   The plan (movement keys, in order) is kept per device like the pending taps; its tap circles
+   are the Program tab's, so ticking a set in either tab ticks it in both. A movement with arm
+   variants is planned as the variant picked on this device (activeKey), at most once. */
+const PLAN_KEY = 'h2_today_plan';
+function getPlan(){
+  let raw = [];
+  try{ raw = JSON.parse(localStorage.getItem(PLAN_KEY) || '[]'); }catch(_){}
+  if(!Array.isArray(raw)) return [];
+  const bases = raw.map(k=>typeof k==='string' && isLoggable(k) ? Movements.baseOf(k) : null);
+  return raw.filter((k,i)=>bases[i] && bases.indexOf(bases[i])===i);
+}
+function setPlan(keys){
+  try{ localStorage.setItem(PLAN_KEY, JSON.stringify(keys)); }catch(_){}
+  render();
+}
+/* key may be a movement (picker) or a planned variant (✕ on its card) */
+function togglePlan(key){
+  const plan = getPlan(), base = Movements.baseOf(key);
+  if(plan.some(k=>Movements.baseOf(k)===base)){
+    /* dropping a movement drops the weight entered for it today */
+    Object.values(Movements.variantsOf(base) || {base}).forEach(k=>{ try{ localStorage.removeItem('h2_wt_'+k); }catch(_){} });
+    if(Movements.isCardio(base)) clearCardioDraft();
+    setPlan(plan.filter(k=>Movements.baseOf(k)!==base));
+  } else setPlan([...plan, activeKey(base)]);
+}
+function presetPlan(id){ setPlan(Plan.presetKeys(id).map(activeKey)); }
+function clearPlan(){ setPlan([]); }
+
+/* freshness is per movement: either arm variant counts as having trained it */
+function baseKeyOf(exercise){ return Movements.baseOf(keyOf(exercise)); }
+function freshOf(key){
+  return Plan.freshness(Plan.lastTrained(HISTORY, Movements.baseOf(key), baseKeyOf), Date.now());
+}
+function loadText(key, load){
+  if(!Plan.isAdded(key)) return `${fmt(load)} kg`;
+  return load ? `+${fmt(load)} kg` : 'BW';
+}
+
+function renderTodayPresets(plan){
+  const sug = Plan.suggestPreset(HISTORY, baseKeyOf);
+  const btns = Object.entries(Plan.PRESETS).map(([id,p])=>`<button class="pbtn tpreset${id===sug?' suggested':''}" onclick="presetPlan('${id}')" title="${esc(Plan.presetKeys(id).map(Movements.familyName).join(', '))}">${esc(p.name)}${id===sug?'<span class="tsug">suggested</span>':''}</button>`).join('');
+  return btns + (plan.length ? '<button class="pbtn" onclick="clearPlan()">Clear plan</button>' : '');
+}
+function renderTodayPicker(plan){
+  return Plan.DAYS.map(day=>{
+    const chips = Movements.movementsFor(day).map(key=>{
+      const f = freshOf(key);
+      const planned = plan.find(k=>Movements.baseOf(k)===key);
+      /* arm variants: the one planned, or the one picking the chip would add */
+      const arms = Movements.variantsOf(key) ? ` <span class="tm">· ${Movements.limbLabel(planned || activeKey(key))}</span>` : '';
+      return `<button class="tchip f-${f.level}${planned?' on':''}" onclick="togglePlan('${key}')">
+        <span class="tname">${esc(Movements.familyName(key))}${arms}</span><span class="tage">${Plan.ageLabel(f.days)}</span></button>`;
+    }).join('');
+    return `<div><div class="tpgroup-title">${Movements.DAYS[day]}</div><div class="tchips">${chips}</div></div>`;
+  }).join('') + renderCardioPicker(plan);
+}
+/* cardio isn't on a day, so it has its own group and no preset adds it */
+function renderCardioPicker(plan){
+  const f = freshOf('cardio');
+  return `<div><div class="tpgroup-title">${Movements.CATEGORIES.cardio}</div><div class="tchips"><button class="tchip f-${f.level}${plan.includes('cardio')?' on':''}" onclick="togglePlan('cardio')">
+    <span class="tname">${esc(Movements.MOVEMENTS.cardio.name)}</span><span class="tage">${Plan.ageLabel(f.days)}</span></button></div></div>`;
+}
+/* warm-up and top-set ticks are only a checklist (progression comes from the working-set taps),
+   kept per device next to the plan; extra = how many backoff sets a top-set lift shows */
+function getTicks(key, len){
+  let raw = [];
+  try{ raw = JSON.parse(localStorage.getItem('h2_tick_'+key) || '[]'); }catch(_){}
+  return Array.from({length:len}, (_,i)=>!!(Array.isArray(raw) && raw[i]));
+}
+function toggleTick(key, idx, len){
+  const arr = getTicks(key, len);
+  arr[idx] = !arr[idx];
+  try{ localStorage.setItem('h2_tick_'+key, JSON.stringify(arr)); }catch(_){}
+  render();
+}
+function getExtra(key){
+  let n = 0;
+  try{ n = parseInt(localStorage.getItem('h2_extra_'+key) || '0', 10) || 0; }catch(_){}
+  return Math.max(0, n);
+}
+function addSet(key){
+  try{ localStorage.setItem('h2_extra_'+key, String(getExtra(key)+1)); }catch(_){}
+  render();
+}
+function clearTodayExtras(key){
+  try{ localStorage.removeItem('h2_tick_'+key); localStorage.removeItem('h2_extra_'+key); localStorage.removeItem('h2_wt_'+key); localStorage.removeItem('h2_rpe_'+key); }catch(_){}
+}
+/* today's top-set RPE for a top-set lift (null = not picked), kept per device as {v, date} like
+   today's weight; above Rules.TOP_RPE_MAX the session holds whatever the backoff sets did */
+function getRpe(key){
+  let v = null;
+  try{ v = JSON.parse(localStorage.getItem('h2_rpe_'+key)); }catch(_){}
+  return v && v.date===localDate() && Rules.RPES.includes(v.v) ? v.v : null;
+}
+function setRpe(key, value){
+  const n = Number(value);
+  try{
+    if(Rules.RPES.includes(n)) localStorage.setItem('h2_rpe_'+key, JSON.stringify({v:n, date:localDate()}));
+    else localStorage.removeItem('h2_rpe_'+key);
+  }catch(_){}
+  render();
+}
+function rpeHtml(key){
+  const r = getRpe(key);
+  const opts = ['<option value="">–</option>'].concat(Rules.RPES.map(v=>`<option value="${v}"${v===r?' selected':''}>${v}</option>`)).join('');
+  const note = r==null ? `RPE ${Rules.TOP_RPE_MAX} or easier (about 2 reps left) to add weight`
+    : r > Rules.TOP_RPE_MAX ? `<span class="terr">above ${Rules.TOP_RPE_MAX}: hold this weight next time</span>` : 'counts toward progressing';
+  return `<label class="trpe">Top set RPE <select onchange="setRpe('${key}', this.value)">${opts}</select> <span>${note}</span></label>`;
+}
+/* the backoff sets shown for a top-set lift: the target, plus any added, plus any already ticked
+   (the Program tab can tick bonus sets), up to the 5 the progression counts */
+function shownSets(key, ws){
+  if(!ws.top) return ws.sets.length;
+  const done = getPending(key, ws.sets.length);
+  const lastTicked = done.lastIndexOf(true) + 1;
+  return Math.min(ws.sets.length, Math.max(ws.target + getExtra(key), lastTicked));
+}
+
+/* per-movement drawer (History / Records), one open at a time */
+let TODAY_OPEN = null;
+function toggleDrawer(key, kind){
+  TODAY_OPEN = TODAY_OPEN && TODAY_OPEN.key===key && TODAY_OPEN.kind===kind ? null : {key, kind};
+  render();
+}
+function historyOf(key){ return HISTORY.filter(h=>keyOf(h.exercise)===key); }
+function drawerHtml(key, kind){
+  const rows = historyOf(key);
+  if(kind==='history'){
+    return rows.slice(-5).reverse().map(h=>`<div class="tdrow"><span class="tm">${new Date(h.date).toLocaleDateString()}</span> ${esc(h.result)}${Movements.isCardio(key) ? '' : ` <span class="tm">· ${esc(h.outcome)}</span>`}</div>`).join('');
+  }
+  const best = (field)=>rows.reduce((b,h)=>h[field]!=null && (!b || h[field]>b[field]) ? h : b, null);
+  const top = best('weight'), vol = best('volume');
+  const date = h=>new Date(h.date).toLocaleDateString();
+  return (top ? `<div class="tdrow">Heaviest ${ruleOf(key).scheme==='topset' ? 'top set' : 'load'}: <b>${loadText(key, top.weight)}</b> <span class="tm">· ${date(top)}</span></div>` : '')
+    + (vol ? `<div class="tdrow">Most volume in a session: <b>${fmt(vol.volume)} kg</b> <span class="tm">· ${date(vol)}</span></div>` : '');
+}
+const CHECK_SVG = '<svg class="tchk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M4.8 8.3l2.1 2.1 4.3-4.6"/></svg>';
+function chipHtml(text, done, current, onclick){
+  return `<button class="tset${done?' done':''}${current?' current':''}" onclick="${onclick}">${CHECK_SVG}<span>${text}</span></button>`;
+}
+/* single / both switch and today's weight, for a movement with arm or leg variants */
+function todayArmsHtml(key){
+  if(!Movements.variantsOf(key)) return '';
+  const w = effState(key).weight, ws = STATE[key].weight;
+  return `<div class="tarms">${armSwitch(Movements.baseOf(key))}
+    <label>Weight <input type="number" inputmode="decimal" step="1.25" min="0" max="499" value="${w}" onchange="setTodayWeight('${key}', this.value)"> kg</label>
+    <span class="tm">${w===ws ? 'working weight' : `working weight ${fmt(ws)} kg; logging makes ${fmt(w)} kg the new one`}</span></div>`;
+}
+/* cardio's card: distance, time and a note saying what it was, which Finish logs as one session-log
+   row. The inputs start empty, so a planned session that wasn't done isn't logged; the last session
+   shows as their placeholders and "Same as last" copies it in. What is entered is kept per device for today. */
+const CARDIO_DRAFT_KEY = 'h2_cardio_draft';
+let CARDIO_TYPED = null;  /* what was typed, should the browser block storage */
+function getCardioDraft(){
+  let d = CARDIO_TYPED;
+  if(!d){ try{ d = JSON.parse(localStorage.getItem(CARDIO_DRAFT_KEY)); }catch(_){} }
+  return d && d.date===localDate() ? d : {km: '', time: '', note: ''};
+}
+function saveCardioDraft(d){
+  CARDIO_TYPED = {date: localDate(), ...d};
+  try{ localStorage.setItem(CARDIO_DRAFT_KEY, JSON.stringify(CARDIO_TYPED)); }catch(_){}
+}
+function sameCardioAsLast(){
+  saveCardioDraft(Plan.lastCardioForm(HISTORY));
+  render();
+}
+function clearCardioDraft(){
+  CARDIO_TYPED = null;
+  try{ localStorage.removeItem(CARDIO_DRAFT_KEY); }catch(_){}
+}
+function cardioStatusHtml(){
+  const c = Plan.readCardio(getCardioDraft());
+  if(c.empty) return 'Nothing entered, so Finish skips it.';
+  return c.error ? `<span class="terr">${esc(c.error)}</span>` : `Finish logs: ${esc(c.result)}`;
+}
+function cardioInput(){
+  const v = id=>document.getElementById(id).value;
+  saveCardioDraft({km: v('cardioKm'), time: v('cardioTime'), note: v('cardioNote')});
+  document.getElementById('cardioStatus').innerHTML = cardioStatusHtml();
+}
+function renderCardioCard(){
+  const key = 'cardio', f = freshOf(key), d = getCardioDraft(), last = Plan.lastCardioForm(HISTORY);
+  const open = TODAY_OPEN && TODAY_OPEN.key===key;
+  const link = historyOf(key).length ? `<button class="tlink${open?' open':''}" onclick="toggleDrawer('${key}','history')"><span aria-hidden="true">↺</span> History</button>` : '';
+  return `<div class="tblock">
+    <div class="tblock-h"><span class="tdot f-${f.level}" title="Last trained: ${Plan.ageLabel(f.days)}"></span><div class="tname">${esc(Movements.MOVEMENTS[key].name)}</div>
+      <span class="tage f-${f.level}">${Plan.ageLabel(f.days)}</span>${link}
+      <button class="tdel" title="Remove from plan" onclick="togglePlan('${key}')">✕</button></div>
+    <div class="tarms">
+      <label>Distance <input id="cardioKm" type="text" inputmode="decimal" autocomplete="off" placeholder="${esc(last.km || '5')}" value="${esc(d.km)}" oninput="cardioInput()"> km</label>
+      <label>Time <input id="cardioTime" type="text" inputmode="text" autocomplete="off" placeholder="${esc(last.time || '27:30')}" value="${esc(d.time)}" oninput="cardioInput()"></label>
+      <label>Note <input id="cardioNote" class="tnote" type="text" maxlength="40" autocomplete="off" placeholder="${esc(last.note || 'run, bike, elliptical…')}" value="${esc(d.note)}" oninput="cardioInput()"></label>
+      ${last.km ? '<button class="pbtn" onclick="sameCardioAsLast()">Same as last</button>' : ''}
+    </div>
+    <div id="cardioStatus" class="tm">${cardioStatusHtml()}</div>
+    ${open ? `<div class="tdrawer">${drawerHtml(key, 'history')}</div>` : ''}
+  </div>`;
+}
+function renderTodayCard(key){
+  if(Movements.isCardio(key)) return renderCardioCard();
+  const s = effState(key), m = Movements.MOVEMENTS[key], f = freshOf(key);
+  const ws = Plan.workingSets(key, s, ruleOf(key));
+  const wus = Plan.warmups(key, s);
+  /* checklist chips: warm-ups, then the top set and its hold */
+  const pre = wus.map(w=>({text:`${w.reps} x ${loadText(key,w.load)}${w.cue ? ` · ${w.cue}` : ''}`}));
+  if(ws.top) pre.push({text:`${ws.top.reps} x ${loadText(key,ws.top.load)} · top set`});
+  if(ws.top && ws.top.hold) pre.push({text:`Hold ${loadText(key,ws.top.load)} at lockout · ${ws.top.hold}`});
+  const ticks = getTicks(key, pre.length);
+  const done = getPending(key, ws.sets.length);
+  const n = shownSets(key, ws);
+  const states = [...ticks, ...done.slice(0, n)];
+  const current = states.indexOf(false);
+  const chips = pre.map((c,i)=>chipHtml(c.text, ticks[i], current===i, `toggleTick('${key}',${i},${pre.length})`))
+    .concat(ws.sets.slice(0, n).map((set,i)=>chipHtml(`${set.reps} x ${loadText(key,set.load)}`, done[i], current===pre.length+i,
+      `togglePending(event,'${key}',${i},${ws.sets.length})`)));
+  const canAdd = ws.top && n < ws.sets.length;
+  const pct = states.length ? Math.round(100*states.filter(Boolean).length/states.length) : 0;
+  const rows = historyOf(key);
+  const links = [];
+  if(rows.length) links.push(['history','↺','History']);
+  if(rows.some(h=>h.weight!=null || h.volume!=null)) links.push(['records','🏆','Records']);
+  const linkHtml = links.map(([kind,icon,label])=>`<button class="tlink${TODAY_OPEN&&TODAY_OPEN.key===key&&TODAY_OPEN.kind===kind?' open':''}" onclick="toggleDrawer('${key}','${kind}')"><span aria-hidden="true">${icon}</span> ${label}</button>`).join('')
+    + (rows.some(h=>h.weight!=null || h.volume!=null) ? `<button class="tlink" onclick="showTab('chart',document.querySelector('.tb[data-tab=chart]'))"><span aria-hidden="true">↗</span> Stats</button>` : '');
+  const drawer = TODAY_OPEN && TODAY_OPEN.key===key ? `<div class="tdrawer">${drawerHtml(key, TODAY_OPEN.kind)}</div>` : '';
+  return `<div class="tblock">
+    <div class="tblock-h"><span class="tdot f-${f.level}" title="Last trained: ${Plan.ageLabel(f.days)}"></span><div class="tname">${esc(m.name)}</div>
+      <span class="tage f-${f.level}">${Plan.ageLabel(f.days)}</span>${linkHtml}
+      <button class="tdel" title="Remove from plan" onclick="togglePlan('${key}')">✕</button></div>
+    ${todayArmsHtml(key)}
+    <div class="tsets">${chips.join('')}${canAdd ? `<button class="taddset" onclick="addSet('${key}')">⊕ Add Sets</button>` : ''}</div>
+    ${ws.top ? rpeHtml(key) : ''}
+    ${drawer}
+    <div class="tprog"><div style="width:${pct}%"></div></div>
+  </div>`;
+}
+function renderToday(){
+  const plan = getPlan();
+  document.getElementById('todayPresets').innerHTML = renderTodayPresets(plan);
+  document.getElementById('todayPicker').innerHTML = renderTodayPicker(plan);
+  document.getElementById('todayPlan').innerHTML = FINISHING
+    ? `<div class="emptychart">${FINISHING==='failed' ? 'Today\'s workout was NOT saved. Reload the page: your plan and ticked sets come back with it.' : 'Saving today\'s workout…'}</div>`
+    : plan.length
+    ? `<div class="tplan">${plan.map(renderTodayCard).join('')}</div>
+       <div class="tfinish"><div class="tm">Logs every movement with a set ticked above${plan.includes('cardio') ? ', and cardio if it is filled in' : ''}, in one commit. Movements with nothing ticked are skipped.</div>
+       <button class="logbtn" id="todayFinish" onclick="finishWorkout()">Finish today's workout</button></div>`
+    : '<div class="emptychart">No movements in today\'s plan yet — pick a day preset or tap movements above.</div>';
+}
+/* cardio has no working set, load or volume, so there is nothing to undo but the row */
+function recordCardio(c){
+  HISTORY.push({date: new Date().toISOString(), exercise: Movements.MOVEMENTS.cardio.name, result: c.result, outcome: 'normal', weight: null, volume: null, before: null});
+}
+/* bulk "log & advance": every planned movement with something ticked is recorded exactly like its own Log button,
+   then STATE + HISTORY are saved once, so the whole workout is one commit. The plan and its
+   ticks stay in localStorage until that commit lands, so a failed or conflicting save
+   (which asks for a reload) doesn't lose the workout. */
+let FINISHING = null;  /* null | 'saving' | 'failed' */
+async function finishWorkout(){
+  const plan = getPlan();
+  if(!plan.length || READONLY || FINISHING) return;
+  /* cardio counts as done when it is filled in; half filled or invalid, nothing is logged until it is fixed */
+  const cardio = plan.includes('cardio') ? Plan.readCardio(getCardioDraft()) : null;
+  if(cardio && cardio.error){ alert(`Cardio can't be logged yet. ${cardio.error}`); return; }
+  /* a movement with no chip ticked wasn't done today: it isn't logged, and drops out of the plan */
+  const {log, skip} = Plan.splitFinish(plan, key=>{
+    if(Movements.isCardio(key)) return cardio.empty ? 0 : 1;
+    const ws = Plan.workingSets(key, effState(key), ruleOf(key));
+    return getTicks(key, Plan.checklistLength(key, effState(key), ruleOf(key))).filter(Boolean).length + countDone(key, ws.sets.length);
+  });
+  if(!log.length){ alert('Nothing is ticked or filled in yet, so there is nothing to log. Tick the sets you did, then press Finish.'); return; }
+  const lines = log.map(key=>{
+    if(Movements.isCardio(key)) return `${Movements.MOVEMENTS[key].name}: ${cardio.result}`;
+    const ws = Plan.workingSets(key, effState(key), ruleOf(key));
+    const n = countDone(key, ws.sets.length);
+    const rpe = ws.top ? getRpe(key) : null;
+    const outcome = outcomeOf(key, n, ws.target, rpe, effState(key));
+    return `${Movements.MOVEMENTS[key].name}: ${n}/${ws.target} sets${rpe!=null ? `, top set RPE ${rpe}` : ''} (${outcome==='hold'?'hold':outcome==='double'?'bonus':outcome==='once'?Rules.ONCE_TEXT:'progress'})`;
+  }).concat(skip.map(key=>`${Movements.MOVEMENTS[key].name}: skipped (nothing ${Movements.isCardio(key) ? 'filled in' : 'ticked'}, not logged)`));
+  if(!confirm(`Log today's workout?\n\n${lines.join('\n')}`)) return;
+  /* recordXxx() clears each movement's taps; put them back until the save succeeds */
+  const pend = log.map(key=>{ try{ return localStorage.getItem('q2_pend_'+key); }catch(_){ return null; } });
+  log.forEach(key=>Movements.isCardio(key) ? recordCardio(cardio) : recordMovement(key));
+  log.forEach((key,i)=>{ if(pend[i]!=null) try{ localStorage.setItem('q2_pend_'+key, pend[i]); }catch(_){} });
+  FINISHING = 'saving';
+  TODAY_OPEN = null;
+  render();
+  const saved = await saveState(`Log workout: ${log.map(histName).join(', ')}`);
+  if(saved){
+    plan.forEach(key=>{ clearPending(key); clearTodayExtras(key); });
+    clearCardioDraft();
+    try{ localStorage.removeItem(PLAN_KEY); }catch(_){}
+    FINISHING = null;
+  }else{
+    FINISHING = 'failed';
+  }
+  render();
+}
+
+/* ================= PAGE ASSEMBLY ================= */
+/* each day lists its movements grouped by category (movements.js); skill work has no movements yet,
+   so it shows as an empty group. Cardio isn't on a day (Today Plan has it), so its group only shows
+   for an exercise added to a day by hand. A movement with arm variants has one card
+   (renderMovement is called with the movement's key). */
+function renderDay(day, n){
+  const {DAYS, CATEGORIES, movementsFor, familyName} = Movements;
+  const names = esc(movementsFor(day).map(familyName).join(' / '));
+  const groups = Object.keys(CATEGORIES).map(cat => {
+    const keys = movementsFor(day, cat);
+    if(cat==='cardio' && !keys.length) return '';
+    const body = keys.length ? keys.map(renderMovement).join('') : '<div class="cgroup-empty">None yet</div>';
+    return `<div class="cgroup">${CATEGORIES[cat]}</div>${body}`;
+  }).join('');
+  return `<div class="sc">
+    <div class="sch"><div class="sdot dot-${day}">${n}</div><div><div class="stitle">Day ${n} — ${DAYS[day]}</div><div class="ssub">${names}</div></div></div>
+    <div class="sbody">${groups}</div>
+  </div>`;
+}
+
+/* header stat for a main lift: its top set, or sets × reps once its rule is straight sets */
+function headStat(key, label){
+  const s = STATE[key], top = ruleOf(key).scheme==='topset';
+  return `<div class="stat"><div class="slabel">${label}${top?' top set':''}</div><div class="sval">${loadText(key, s.weight)} × ${s.reps}${top?'':` × ${s.sets}`}</div></div>`;
+}
+function renderHeaderStats(){
+  document.getElementById('hstats').innerHTML = `
+    <div class="stat"><div class="slabel">Bodyweight · u74</div><div class="sval">${bwHeaderText()}</div></div>
+    ${headStat('pullup','Pull-up')}${headStat('dip','Dip')}${headStat('squat','Squat')}
+    <button class="pbtn" onclick="syncToNotes()">Sync to Notes</button>
+    <button class="pbtn" onclick="window.print()">Print / PDF</button>`;
+}
+
+/* ---------- Settings: prescriptions and editable progression rules ----------
+   One row per movement key (each arm variant has its own rule). Edit opens a form under the row for
+   the rule and the working-set reps (and sets, for straight sets) it prescribes. Save commits
+   progress.md with the rule (kept in its Progression rules table only while it differs from the
+   default) and the working set; Reset to default drops the stored rule. Each is its own commit. */
+let RULE_EDIT = null;  /* {key, draft} while a row's form is open; draft = rule fields + reps, sets */
+
+/* Settings row order: program order, both arm variants of a movement next to each other */
+function settingsKeys(){
+  return Plan.DAYS.flatMap(day=>Movements.movementsFor(day).flatMap(base=>{
+    const v = Movements.variantsOf(base);
+    return v ? [v.single, v.both] : [base];
+  }));
+}
+function liftLabel(key){
+  return Movements.variantsOf(key) ? `${Movements.familyName(key)} · ${Movements.limbLabel(key)}` : Movements.familyName(key);
+}
+/* "+25 kg × 3 top set; backoff +20 kg × 5 for 2 sets" or "12.5 kg × 15 × 2 sets" */
+function prescText(key){
+  const s = STATE[key], ws = Plan.workingSets(key, s, ruleOf(key));
+  if(ws.top) return `${loadText(key, s.weight)} × ${ws.top.reps} top set; backoff ${loadText(key, ws.sets[0].load)} × ${ws.sets[0].reps} for ${ws.target} set${ws.target===1?'':'s'}`;
+  return `${loadText(key, s.weight)} × ${s.reps} × ${s.sets} sets`;
+}
+/* the tap layout a rule gives a movement; when it changes, the ticks kept for it no longer line up */
+function tapShape(key){
+  const ws = Plan.workingSets(key, STATE[key], ruleOf(key));
+  return `${ws.top ? 'top' : 'straight'}:${ws.sets.length}`;
+}
+function clearTaps(key){
+  clearPending(key);
+  try{ localStorage.removeItem('h2_tick_'+key); localStorage.removeItem('h2_extra_'+key); }catch(_){}
+}
+
+/* form inputs: [field, label(draft), step, shown(draft)]; scheme and progression are selects */
+const isTop = d=>d.scheme==='topset';
+const RULE_INPUTS = [
+  ['reps', d=>isTop(d) ? 'Top-set reps' : 'Reps', 1, ()=>true],
+  ['sets', ()=>'Sets', 1, d=>!isTop(d)],
+  ['inc', ()=>'Increment (kg)', 0.25, ()=>true],
+  ['bonusInc', d=>`Past ${d.backoffSets || 'the'} backoff sets (kg)`, 0.25, d=>isTop(d) && d.progression==='linear'],
+  ['repFloor', ()=>'Rep floor (reset to)', 1, d=>d.progression==='double'],
+  ['repCap', ()=>'Rep cap', 1, d=>d.progression==='double'],
+  ['backoffPct', ()=>'Backoff % of top set', 1, isTop],
+  ['backoffReps', ()=>'Backoff reps', 1, isTop],
+  ['backoffSets', ()=>'Backoff sets (target)', 1, isTop],
+  ['backoffMax', ()=>'Backoff sets (most)', 1, isTop],
+  ['backoffRound', ()=>'Backoff rounding (kg)', 0.25, isTop],
+];
+function openRuleEditor(key){
+  if(READONLY) return;
+  const s = STATE[key];
+  RULE_EDIT = {key, draft: fillDraft(key, {...ruleOf(key), reps: s.reps, sets: s.sets})};
+  renderSettings();
+}
+function closeRuleEditor(){ RULE_EDIT = null; renderSettings(); }
+/* the draft as typed: blank = null, anything else a number (NaN if it isn't one, which Save rejects).
+   prefix is the form's id prefix (the Add exercise form shares these inputs). */
+function readRuleFields(prefix, base){
+  const d = {...base};
+  const el = f=>document.getElementById(prefix+f);
+  d.scheme = el('scheme').value || null;
+  d.progression = el('progression').value || null;
+  RULE_INPUTS.forEach(([f])=>{ const i = el(f); if(i) d[f] = i.value.trim()==='' ? null : Number(i.value); });
+  return d;
+}
+function readRuleForm(){ return readRuleFields('rule-', RULE_EDIT.draft); }
+/* fill the fields a scheme / progression switch now needs: the movement's default where it has one,
+   else a sensible start (e.g. a dip switched to straight sets keeps its reps and gets 3 sets) */
+function fillDraft(key, d){
+  const def = Rules.DEFAULT_RULES[key] || {}, out = {...d};
+  const floor = Number.isInteger(d.repFloor) ? d.repFloor : def.repFloor!=null ? def.repFloor : (d.reps > 0 ? d.reps : 8);
+  const fallback = {
+    inc: 2.5, bonusInc: (d.inc > 0 ? d.inc : 2.5) * 2, repFloor: floor, repCap: floor + (isTop(d) ? 2 : 5),
+    backoffPct: 80, backoffReps: 5, backoffSets: 2, backoffMax: 5, backoffRound: Plan.isAdded(key) ? 1.25 : 2.5,
+    reps: d.progression==='double' ? floor : 5, sets: 3,
+  };
+  for(const f of Object.keys(fallback))
+    if(out[f]==null) out[f] = def[f]!=null ? def[f] : fallback[f];
+  return out;
+}
+function ruleFormChanged(){
+  RULE_EDIT.draft = fillDraft(RULE_EDIT.key, readRuleForm());
+  renderSettings();
+}
+/* the rule's selects and inputs (those its scheme / progression use). onSelect runs when a select
+   changes, onInput on typing; choose = start the selects on a blank "Choose…" (Add exercise);
+   extra = inputs placed after the selects */
+function ruleFieldsHtml(d, prefix, onSelect, onInput, choose, extra){
+  const sel = (f, label, opts)=>`<label>${label}<select id="${prefix}${f}" onchange="${onSelect}">${choose ? `<option value=""${d[f]==null?' selected':''}>Choose…</option>` : ''}${Object.entries(opts).map(([v,t])=>
+    `<option value="${v}"${d[f]===v?' selected':''}>${t}</option>`).join('')}</select></label>`;
+  const inputs = RULE_INPUTS.filter(i=>i[3](d)).map(([f,label,step])=>
+    `<label>${esc(label(d))}<input id="${prefix}${f}" type="number" inputmode="decimal" step="${step}" min="0" value="${Number.isFinite(d[f]) ? esc(d[f]) : ''}"${onInput ? ` oninput="${onInput}"` : ''}></label>`).join('');
+  return `${sel('scheme','Scheme',Rules.SCHEMES)}${sel('progression','Progression',Rules.PROGRESSIONS)}${extra || ''}${inputs}`;
+}
+function ruleFormHtml(key){
+  const d = RULE_EDIT.draft, added = Movements.isCustom(key);
+  return `<div class="ruleform">${ruleFieldsHtml(d, 'rule-', 'ruleFormChanged()', '', false, '')}</div>
+    <div class="ghbtns"><button class="logbtn rulebtn" onclick="saveRule()">Save</button>
+      <button class="pbtn" onclick="closeRuleEditor()">Cancel</button>
+      ${Object.hasOwn(RULES_STORED, key) && !added ? `<button class="pbtn rulebtn" onclick="resetRule('${key}')">Reset to default</button>` : ''}</div>
+    <div class="settings-note">${added ? 'An exercise you added has no default rule: its rule is always kept in progress.md.' : `Default: ${esc(Rules.summary(Rules.DEFAULT_RULES[key]))}.`} Reps and sets are the working set's: progression moves them from here.</div>`;
+}
+function saveRule(){
+  if(READONLY || !RULE_EDIT) return;
+  const key = RULE_EDIT.key, d = readRuleForm();
+  const rule = Rules.normalize(d);
+  const err = Rules.problem(rule)
+    || (Number.isInteger(d.reps) && d.reps>=1 && d.reps<=100 ? null : `${isTop(rule) ? 'top-set reps' : 'reps'} must be a whole number from 1 to 100`)
+    || (isTop(rule) || (Number.isInteger(d.sets) && d.sets>=1 && d.sets<=10) ? null : 'sets must be a whole number from 1 to 10');
+  if(err){ alert(`Can't save: ${err}.`); return; }
+  const s = STATE[key], next = {...s, reps: d.reps};
+  if(!isTop(rule)) next.sets = d.sets;
+  const stateChanged = next.reps!==s.reps || next.sets!==s.sets;
+  const ruleChanged = !Rules.sameRule(ruleOf(key), rule) || !!RULE_ERRORS[key];
+  if(!stateChanged && !ruleChanged){ closeRuleEditor(); return; }
+  const shape = tapShape(key);
+  const stored = {...RULES_STORED};
+  if(Rules.isDefault(key, rule)) delete stored[key]; else stored[key] = rule;
+  setRules(stored);
+  STATE[key] = Rules.fitState(rule, next);
+  if(tapShape(key)!==shape) clearTaps(key);
+  RULE_EDIT = null;
+  const name = Movements.MOVEMENTS[key].name;
+  saveState(ruleChanged
+    ? `Set progression rule: ${name} — ${Rules.summary(rule)}${Rules.isDefault(key, rule) ? ' (default)' : ''}${stateChanged ? `; working set ${prescText(key)}` : ''}`
+    : `Set working set: ${name} — ${prescText(key)}`);
+  render();
+  renderSettings();
+}
+/* back to the program's rule; a scheme switch back also takes the program's starting reps (top-set
+   reps of 3 rather than, say, the 8 of a straight-set phase) */
+function resetRule(key){
+  if(READONLY || !Object.hasOwn(RULES_STORED, key) || !Rules.DEFAULT_RULES[key]) return;
+  const name = Movements.MOVEMENTS[key].name, def = Rules.DEFAULT_RULES[key];
+  if(!confirm(`Reset the ${name} progression rule to the default (${Rules.summary(def)})?`)) return;
+  const shape = tapShape(key), schemeChanged = ruleOf(key).scheme!==def.scheme;
+  const stored = {...RULES_STORED};
+  delete stored[key];
+  setRules(stored);
+  if(schemeChanged && DEFAULT_STATE[key].reps!=null) STATE[key].reps = DEFAULT_STATE[key].reps;
+  STATE[key] = Rules.fitState(def, STATE[key]);
+  if(tapShape(key)!==shape) clearTaps(key);
+  RULE_EDIT = null;
+  saveState(`Reset progression rule: ${name} to default — ${Rules.summary(def)}`);
+  render();
+  renderSettings();
+}
+function renderSettings(){
+  const rows = settingsKeys().map(key=>{
+    const m = Movements.MOVEMENTS[key], rule = ruleOf(key);
+    const day = `Day ${Plan.DAYS.indexOf(m.day)+1} · ${Movements.DAYS[m.day]}`;
+    const custom = Object.hasOwn(RULES_STORED, key) && !RULE_ERRORS[key] && !Movements.isCustom(key);
+    const bad = !RULE_ERRORS[key] ? ''
+      : Movements.isCustom(key) ? `<div class="tag-hold">This exercise has no usable rule in progress.md (${esc(RULE_ERRORS[key])}), so a stand-in is in use. Edit it here.</div>`
+      : `<div class="tag-hold">The rule in progress.md is ignored (${esc(RULE_ERRORS[key])}), so the default is in use. Edit or reset it here.</div>`;
+    const editing = RULE_EDIT && RULE_EDIT.key===key;
+    const text = [Rules.backoffText(rule), Rules.describe(rule)].filter(Boolean).map(t=>esc(t + (t.endsWith('.') ? '' : '.'))).join(' ');
+    return `<tr><td class="setting-group">${day}</td><td class="setting-lift">${esc(liftLabel(key))}</td><td class="setting-current">${esc(prescText(key))}</td>
+      <td class="setting-rule">${text}${custom ? ' <span class="rule-custom">custom</span>' : ''}${bad}</td>
+      <td>${editing ? '<button class="pbtn" onclick="closeRuleEditor()">Close</button>' : `<button class="pbtn rulebtn" onclick="openRuleEditor('${key}')">Edit</button>`}</td></tr>`
+      + (editing ? `<tr class="rule-edit"><td colspan="5"><div class="rule-edit-box">${ruleFormHtml(key)}</div></td></tr>` : '');
+  }).join('');
+  const unknown = Object.keys(RULE_ERRORS).filter(k=>!Object.hasOwn(Movements.MOVEMENTS, k));
+  document.getElementById('settingsTable').innerHTML = `<div class="settings-wrap"><table class="settings-table"><thead><tr><th>Day</th><th>Lift</th><th>Current prescription</th><th>Progression rule</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+    + (unknown.length ? `<div class="settings-note tag-hold">progress.md has progression rules for unknown movements, which are ignored: ${unknown.map(esc).join(', ')}.</div>` : '');
+  renderCustomCard();
+  applyReadonly();
+}
+
+/* ---------- Settings: add, edit, retire and delete your own exercises ----------
+   The form needs every detail (name, day, type, pattern, load kind), the whole progression rule (the
+   rule editor's inputs and checks) and the starting working set; Save stays disabled, with the list
+   of what is missing, until they are all valid. Muscles are optional. The key is made from the name
+   once, when the exercise is added, and never changes. The name is also the session-log name, so it
+   can't change once the exercise has been logged (the log rows would stop matching it). */
+let CUSTOM_EDIT = null;  /* {mode:'add'|'edit', key, draft} while the form is open */
+const CUSTOM_SELECTS = [['day','Day',()=>Movements.DAYS], ['category','Type',d=>customCategories(d)],
+  ['pattern','Movement pattern',()=>Movements.PATTERNS], ['kind','Load kind',()=>Movements.KINDS]];
+/* the types Add exercise offers: cardio is one built-in movement for now (Today Plan), so not it,
+   unless a hand-edited row being edited already has it */
+function customCategories(d){
+  const {cardio, ...rest} = Movements.CATEGORIES;
+  return d.category==='cardio' ? Movements.CATEGORIES : rest;
+}
+/* session-log rows of an added exercise (its log name is its name) */
+function customLogCount(c){ return HISTORY.filter(h=>h.exercise===c.name).length; }
+function customEntry(key){ return CUSTOM.find(c=>c.key===key) || null; }
+/* a hand-edited row whose key is a built-in movement's (movements.js ignores it): its working set
+   and rule are the built-in's, so Edit and Delete must not touch them */
+function shadowsBuiltin(key){ return Object.hasOwn(Movements.MOVEMENTS, key) && !Movements.isCustom(key); }
+const SHADOW_NOTE = 'This row in progress.md uses the key of a built-in movement, so it is ignored. Delete removes only the row; fix it in progress.md to keep it.';
+
+function openCustomForm(key){
+  if(READONLY) return;
+  if(key==null){
+    const blank = Object.fromEntries(Rules.FIELDS.map(f=>[f, null]));
+    CUSTOM_EDIT = {mode:'add', key:null, draft:{...blank, name:'', day:null, category:null, pattern:null, kind:null, muscles:{}, weight:null, reps:null, sets:null}};
+  }else{
+    const c = customEntry(key);
+    if(!c) return;
+    if(shadowsBuiltin(key)){ alert(SHADOW_NOTE); return; }
+    const s = STATE[key] || {}, rule = RULES_STORED[key] ? Rules.normalize(RULES_STORED[key]) : {};
+    CUSTOM_EDIT = {mode:'edit', key, draft:{...rule, name:c.name, day:c.day, category:c.category, pattern:c.pattern, kind:c.kind,
+      muscles:{...c.muscles}, weight: s.weight ?? null, reps: s.reps ?? null, sets: s.sets ?? null}};
+  }
+  renderCustomCard();
+}
+function closeCustomForm(){ CUSTOM_EDIT = null; renderCustomCard(); }
+function readCustomForm(){
+  const el = id=>document.getElementById('cx-'+id);
+  const d = readRuleFields('cx-', CUSTOM_EDIT.draft);
+  if(!el('name').disabled) d.name = el('name').value;
+  CUSTOM_SELECTS.forEach(([f])=>{ d[f] = el(f).value || null; });
+  d.muscles = {};
+  Object.keys(Movements.MUSCLES).forEach(m=>{ const v = el('m-'+m).value; if(v) d.muscles[m] = Number(v); });
+  d.weight = el('weight').value.trim()==='' ? null : Number(el('weight').value);
+  return d;
+}
+/* everything missing or wrong in the form, one line each ([] = it can be saved) */
+function customDraftProblems(d){
+  const key = CUSTOM_EDIT.key;
+  const logNames = HISTORY.map(h=>h.exercise).filter(n=>key==null || keyOf(n)!==key);
+  const out = Movements.customProblems(d, Movements.namesTaken(logNames, key));
+  for(const msg of Rules.problems(Rules.normalize(d)))
+    out.push(msg.startsWith('scheme must') && !d.scheme ? 'scheme is missing'
+      : msg.startsWith('progression must') && !d.progression ? 'progression is missing' : msg);
+  const belt = d.kind==='belt';
+  if(!(Number.isFinite(d.weight) && (belt ? d.weight>=0 : d.weight>0) && d.weight<500))
+    out.push(belt ? 'added weight must be 0 (bodyweight) or more, under 500 kg' : 'weight must be more than 0 and under 500 kg');
+  if(!(Number.isInteger(d.reps) && d.reps>=1 && d.reps<=100)) out.push(`${isTop(d) ? 'top-set reps' : 'reps'} must be a whole number from 1 to 100`);
+  if(!isTop(d) && !(Number.isInteger(d.sets) && d.sets>=1 && d.sets<=10)) out.push('sets must be a whole number from 1 to 10');
+  return out;
+}
+function problemsHtml(list){
+  return list.length ? `Can't save yet:<ul>${list.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>` : '<span class="cxok">Ready to save.</span>';
+}
+/* typing: refresh the list of problems and the Save button without redrawing the form (keeps focus) */
+function customFormInput(){
+  CUSTOM_EDIT.draft = readCustomForm();
+  const probs = customDraftProblems(CUSTOM_EDIT.draft);
+  document.getElementById('cx-problems').innerHTML = problemsHtml(probs);
+  document.getElementById('cx-save').disabled = READONLY || probs.length>0;
+}
+/* a select changed: the fields shown may change (e.g. backoff inputs for a top set), so redraw */
+function customFormChanged(){ CUSTOM_EDIT.draft = readCustomForm(); renderCustomCard(); }
+function customFormHtml(){
+  const d = CUSTOM_EDIT.draft, editing = CUSTOM_EDIT.mode==='edit';
+  const logs = editing ? customLogCount(customEntry(CUSTOM_EDIT.key)) : 0;
+  const opts = (f, o)=>`<option value=""${d[f]==null?' selected':''}>Choose…</option>`
+    + Object.entries(o).map(([v,t])=>`<option value="${v}"${d[f]===v?' selected':''}>${esc(t)}</option>`).join('');
+  const details = `<label>Name<input id="cx-name" class="cxname" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(d.name || '')}"${logs ? ' disabled' : ''} oninput="customFormInput()"></label>`
+    + CUSTOM_SELECTS.map(([f,label,o])=>`<label>${label}<select id="cx-${f}" onchange="customFormChanged()">${opts(f, o(d))}</select></label>`).join('');
+  const muscles = Object.entries(Movements.MUSCLES).map(([m,label])=>{
+    const w = d.muscles[m];
+    return `<label>${esc(label)}<select id="cx-m-${m}" onchange="customFormInput()"><option value="">—</option>`
+      + `<option value="1"${w===1?' selected':''}>Primary</option><option value="0.5"${w===0.5?' selected':''}>Secondary</option></select></label>`;
+  }).join('');
+  const weight = `<label>${d.kind==='belt' ? 'Added weight (kg, 0 = BW)' : 'Weight (kg)'}<input id="cx-weight" type="number" inputmode="decimal" step="0.25" min="0" value="${Number.isFinite(d.weight) ? esc(d.weight) : ''}" oninput="customFormInput()"></label>`;
+  const probs = customDraftProblems(d);
+  return `<fieldset class="cxfs"><div class="cxsec">Exercise</div><div class="ruleform">${details}</div>
+    ${logs ? `<div class="settings-note" style="margin:-4px 0 10px">The name is its session-log name and it has ${logs} logged session${logs===1?'':'s'}, so it can't change.</div>` : ''}
+    <div class="cxsec">Progression rule and ${editing ? 'working' : 'starting'} set</div><div class="ruleform">${ruleFieldsHtml(d, 'cx-', 'customFormChanged()', 'customFormInput()', true, weight)}</div>
+    <div class="cxsec">Muscles (optional)</div><div class="ruleform cxmuscles">${muscles}</div>
+    <div id="cx-problems" class="cxproblems">${problemsHtml(probs)}</div>
+    <div class="ghbtns"><button class="logbtn" id="cx-save" onclick="saveCustom()"${READONLY || probs.length ? ' disabled' : ''}>${editing ? 'Save changes' : 'Add exercise'}</button>
+      <button class="pbtn" onclick="closeCustomForm()">Cancel</button></div></fieldset>`;
+}
+function renderCustomCard(){
+  const el = document.getElementById('customCard');
+  if(!el) return;
+  const adding = CUSTOM_EDIT && CUSTOM_EDIT.mode==='add';
+  const head = adding ? `<div class="cxbox">${customFormHtml()}</div>`
+    : `<div class="cxadd"><button class="logbtn rulebtn" onclick="openCustomForm()">＋ Add exercise</button></div>`;
+  const rows = CUSTOM.map(c=>{
+    const err = CUSTOM_ERRORS[c.key], logs = customLogCount(c), k = esc(c.key);
+    const label = (words, v)=>esc(Object.hasOwn(words, v) ? words[v] : v);
+    const status = err ? `<span class="tag-hold">Ignored: ${esc(err)}. Edit it to fix.</span>`
+      : (c.retired ? 'Retired' : 'In the program') + (MISSING_STATE.has(c.key) ? '<div class="tag-hold">No working set in progress.md: set it with Edit.</div>' : '');
+    const btns = [
+      `<button class="pbtn rulebtn" onclick="openCustomForm('${k}')">Edit</button>`,
+      err ? '' : `<button class="pbtn rulebtn" onclick="retireCustom('${k}', ${!c.retired})">${c.retired ? 'Restore' : 'Retire'}</button>`,
+      logs ? '' : `<button class="pbtn rulebtn" onclick="deleteCustom('${k}')">Delete</button>`,
+    ].filter(Boolean).join(' ');
+    const editing = CUSTOM_EDIT && CUSTOM_EDIT.mode==='edit' && CUSTOM_EDIT.key===c.key;
+    return `<tr><td class="setting-lift">${esc(c.name)}</td><td>${label(Movements.DAYS, c.day)}</td>
+      <td>${label(Movements.CATEGORIES, c.category)} · ${label(Movements.PATTERNS, c.pattern)} · ${label(Movements.KINDS, c.kind)}</td>
+      <td class="tm">${logs} log${logs===1?'':'s'}</td><td>${status}</td><td style="white-space:nowrap">${btns}</td></tr>`
+      + (editing ? `<tr class="rule-edit"><td colspan="6"><div class="rule-edit-box">${customFormHtml()}</div></td></tr>` : '');
+  }).join('');
+  el.innerHTML = head + (CUSTOM.length
+    ? `<div class="settings-wrap"><table class="settings-table"><thead><tr><th>Exercise</th><th>Day</th><th>Type · pattern · load</th><th>Logged</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+    : '<div class="tm">No exercises added yet.</div>');
+  applyReadonly();
+}
+function saveCustom(){
+  if(READONLY || !CUSTOM_EDIT) return;
+  const d = CUSTOM_EDIT.draft = readCustomForm();
+  if(customDraftProblems(d).length){ renderCustomCard(); return; }
+  const rule = Rules.normalize(d), name = Movements.cleanName(d.name);
+  const details = {name, day:d.day, category:d.category, pattern:d.pattern, kind:d.kind, muscles:{...d.muscles}};
+  const next = {weight: round2(d.weight), reps: d.reps};
+  if(!isTop(rule)) next.sets = d.sets;
+  const describe = `${Movements.DAYS[d.day]}, ${Movements.CATEGORIES[d.category].toLowerCase()}, ${Movements.PATTERNS[d.pattern].toLowerCase()}, ${Movements.KINDS[d.kind].toLowerCase()}; ${Rules.summary(rule)}`;
+  let key, message;
+  if(CUSTOM_EDIT.mode==='add'){
+    key = Movements.customKey(name, [...Object.keys(STATE), ...Object.keys(RULES_STORED), ...CUSTOM.map(c=>c.key)]);
+    CUSTOM = [...CUSTOM, {key, ...details, retired:false}];
+    clearTaps(key);
+    clearTodayExtras(key);
+    message = `Add exercise: ${name} — ${describe}`;
+  }else{
+    key = CUSTOM_EDIT.key;
+    const old = customEntry(key);
+    if(!old || shadowsBuiltin(key)) return;
+    if(name!==old.name && customLogCount(old)){ alert('This exercise has logged sessions, so its name (the session-log name) can\'t change.'); return; }
+    const s = STATE[key] || {};
+    const same = JSON.stringify({...old, retired:false}) === JSON.stringify({key, ...details, retired:false})
+      && RULES_STORED[key] && Rules.sameRule(RULES_STORED[key], rule) && !RULE_ERRORS[key] && !CUSTOM_ERRORS[key] && !MISSING_STATE.has(key)
+      && s.weight===next.weight && s.reps===next.reps && (isTop(rule) || s.sets===next.sets);
+    if(same){ closeCustomForm(); return; }
+    if(STATE[key] && tapShape(key)!==`${isTop(rule) ? 'top' : 'straight'}:${isTop(rule) ? rule.backoffMax : next.sets}`) clearTaps(key);
+    CUSTOM = CUSTOM.map(c=>c.key===key ? {key, ...details, retired:c.retired} : c);
+    message = `Edit exercise: ${name}${name!==old.name ? ` (was ${old.name})` : ''} — ${describe}`;
+  }
+  RULES_STORED = {...RULES_STORED, [key]: rule};
+  setCustom(CUSTOM);
+  STATE[key] = Rules.fitState(rule, next);
+  MISSING_STATE.delete(key);
+  CUSTOM_EDIT = null;
+  saveState(`${message}; working set ${prescText(key)}`);
+  render();
+  renderSettings();
+}
+/* retire = off the Program tab, Today Plan and presets (log, stats and working set kept); restore = back */
+function retireCustom(key, retire){
+  const c = customEntry(key);
+  if(READONLY || !c || CUSTOM_ERRORS[key]) return;
+  if(retire && !confirm(`Retire ${c.name}? It leaves the Program tab, Today Plan and presets. Its log, stats and working set are kept, and Restore brings it back.`)) return;
+  CUSTOM = CUSTOM.map(x=>x.key===key ? {...x, retired:retire} : x);
+  setCustom(CUSTOM);
+  if(CUSTOM_EDIT && CUSTOM_EDIT.key===key) CUSTOM_EDIT = null;
+  saveState(`${retire ? 'Retire' : 'Restore'} exercise: ${c.name}`);
+  render();
+  renderSettings();
+}
+/* only while it has no logged sessions: drops its row, working set and rule from progress.md */
+function deleteCustom(key){
+  const c = customEntry(key);
+  if(READONLY || !c) return;
+  if(customLogCount(c)){ alert(`${c.name} has logged sessions, so it can't be deleted. Retire it instead.`); return; }
+  if(shadowsBuiltin(key)){
+    if(!confirm(`${SHADOW_NOTE}\n\nDelete the ${c.name} row?`)) return;
+    CUSTOM = CUSTOM.filter(x=>x.key!==key);
+    setCustom(CUSTOM);
+    saveState(`Delete exercise: ${c.name} (ignored row)`);
+    render();
+    renderSettings();
+    return;
+  }
+  if(!confirm(`Delete ${c.name}? It has no logged sessions; its working set and rule are removed too.`)) return;
+  const stored = {...RULES_STORED};
+  delete stored[key];
+  RULES_STORED = stored;
+  CUSTOM = CUSTOM.filter(x=>x.key!==key);
+  setCustom(CUSTOM);
+  delete STATE[key];
+  MISSING_STATE.delete(key);
+  clearTaps(key);
+  clearTodayExtras(key);
+  if(CUSTOM_EDIT && CUSTOM_EDIT.key===key) CUSTOM_EDIT = null;
+  saveState(`Delete exercise: ${c.name}`);
+  render();
+  renderSettings();
+}
+
+/* progress.md is hand-editable, so text from it is escaped before going into innerHTML */
+function esc(t){ return String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
+function tx(id){ const el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+
+function showTab(id,btn){
+  document.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='chart') renderChart();
+  if(id==='settings'){ renderSettings(); renderGhSettings(); document.getElementById('bwRemindDays').value = getBwRemindDays(); }
+}
+
+function resetAll(){
+  if(!confirm('Reset all logged progress and current working sets back to the Q2 2026 starting point?')) return;
+  Object.keys(STATE).forEach(k=>{ clearPending(k); clearTodayExtras(k); });
+  try{ localStorage.removeItem(PLAN_KEY); }catch(_){}
+  /* the exercises you added have no starting point to go back to: they keep their working sets */
+  STATE = mergeState(Object.fromEntries(CUSTOM.filter(c=>STATE[c.key]).map(c=>[c.key, STATE[c.key]])));
+  HISTORY = [];
+  saveState('Reset all progress');
+  render();
+  renderChart();
+}
+
+/* ---------- charts ---------- */
+function seriesFrom(data, color, valueFn){
+  return {
+    color,
+    pts: data.map(h=>({t:new Date(h.date).getTime(), v: valueFn(h)})).filter(p=>p.v!=null),
+  };
+}
+/* pick a readable gridline step for whatever magnitude of numbers a chart holds
+   (top-set weight ~tens of kg vs. backoff volume ~hundreds of kg-reps) */
+function niceStep(range){
+  const rough = Math.max(range, 1) / 6;
+  const mag = Math.pow(10, Math.floor(Math.log10(rough)));
+  const norm = rough / mag;
+  const step = norm < 1.5 ? 1 : norm < 3 ? 2 : norm < 7 ? 5 : 10;
+  return step * mag;
+}
+/* fromZero=false fits the y-axis to the data (bodyweight moves within a few kg) */
+function renderLineChart(container, seriesList, yLabel, fromZero=true){
+  if(seriesList.every(s=>s.pts.length===0)){
+    container.innerHTML = '<div class="emptychart">No sessions logged yet — log a few sessions from the Program tab to see this chart.</div>';
+    return;
+  }
+  container.innerHTML = `<svg viewBox="0 0 860 300" style="width:100%;height:auto;display:block"></svg>`;
+  const svg = container.querySelector('svg');
+  const W=860,H=300,pad={t:24,r:30,b:56,l:56};
+  const cW=W-pad.l-pad.r, cH=H-pad.t-pad.b;
+
+  const allPts = seriesList.flatMap(s=>s.pts);
+  const allV = allPts.map(p=>p.v);
+  const allT = allPts.map(p=>p.t);
+  const rawMin = fromZero ? Math.min(0, ...allV) : Math.min(...allV), rawMax = Math.max(...allV);
+  const step = niceStep(rawMax-rawMin);
+  const minV = Math.floor(rawMin/step)*step;
+  const maxV = Math.ceil(rawMax/step)*step + step;
+  const minT = Math.min(...allT), maxT = Math.max(...allT);
+  const tSpan = Math.max(1, maxT-minT);
+  const xS=t=>pad.l+((t-minT)/tSpan)*cW, yS=v=>pad.t+cH-((v-minV)/(maxV-minV||1))*cH;
+
+  let h='';
+  for(let v=Math.ceil(minV/step)*step; v<=maxV; v+=step){
+    h+=`<line x1="${pad.l}" y1="${yS(v)}" x2="${W-pad.r}" y2="${yS(v)}" stroke="#2d3348" stroke-width="1"/>`;
+    h+=`<text x="${pad.l-6}" y="${yS(v)+4}" text-anchor="end" font-size="11" fill="#64748b">${v}</text>`;
+  }
+  seriesList.forEach(s=>{
+    if(s.pts.length===0) return;
+    const pts = s.pts.slice().sort((a,b)=>a.t-b.t);
+    const path = pts.map(p=>`${xS(p.t)},${yS(p.v)}`).join(' L ');
+    h+=`<path d="M ${path}" stroke="${s.color}" stroke-width="2.5" fill="none" stroke-linejoin="round" opacity="0.9"${s.dash?' stroke-dasharray="6 4"':''}/>`;
+    if(s.dots!==false) pts.forEach(p=>{
+      h+=`<circle cx="${xS(p.t)}" cy="${yS(p.v)}" r="4" fill="${s.color}" stroke="#0f1117" stroke-width="2"/>`;
+    });
+  });
+
+  /* x-axis: one tick + date label per logged session (deduped across series by day) */
+  h+=`<line x1="${pad.l}" y1="${H-pad.b}" x2="${W-pad.r}" y2="${H-pad.b}" stroke="#2d3348" stroke-width="1"/>`;
+  const sessionTimes = [...new Set(allT)].sort((a,b)=>a-b);
+  sessionTimes.forEach(t=>{
+    const x = xS(t);
+    const label = new Date(t).toLocaleDateString(undefined, {month:'numeric', day:'numeric'});
+    h+=`<line x1="${x}" y1="${H-pad.b}" x2="${x}" y2="${H-pad.b+4}" stroke="#64748b" stroke-width="1"/>`;
+    h+=`<text x="0" y="0" text-anchor="end" font-size="10" fill="#64748b" transform="translate(${x},${H-pad.b+8}) rotate(-45)">${label}</text>`;
+  });
+
+  h+=`<text x="${pad.l-42}" y="${pad.t+cH/2}" text-anchor="middle" font-size="11" fill="#64748b" transform="rotate(-90,${pad.l-42},${pad.t+cH/2})">${yLabel}</text>`;
+  svg.innerHTML = h;
+}
+
+/* sequential blue, darkest = fewest sets (recedes into the dark surface), lightest = most */
+const PATTERN_RAMP = ['#104281','#184f95','#1c5cab','#256abf','#2a78d6','#3987e5','#5598e7','#86b6ef','#b7d3f6'];
+/* pattern × week grid of working sets (volume.js), newest week scrolled into view */
+function renderPatternGrid(){
+  const holder = document.getElementById('chartHolderPattern');
+  const scale = document.getElementById('patternScale');
+  const {weeks, skipped} = Volume.weeklyByPattern(HISTORY);
+  if(weeks.length === 0){
+    holder.innerHTML = '<div class="emptychart">No sessions logged yet — log a few sessions from the Program tab to see this chart.</div>';
+    scale.innerHTML = '';
+    return;
+  }
+  const patterns = Object.entries(Movements.PATTERNS);
+  const avg = Volume.recentAverage(weeks, 4);
+  const max = Math.max(1, ...weeks.flatMap(w => patterns.map(([p]) => w.sets[p] || 0)));
+  const step = Math.ceil(max / PATTERN_RAMP.length);
+  /* bucket i holds step*i+1 .. step*(i+1) sets (0 sets is drawn as an empty cell) */
+  const shade = v => Math.min(PATTERN_RAMP.length - 1, Math.floor((v - 1) / step));
+  /* the pattern labels sit in their own svg outside the scroller, so they stay put on a phone */
+  const rowH = 30, top = 24, labelW = 118, cw = 46, avgW = 70;
+  const W = weeks.length * cw + avgW, H = top + (patterns.length + 1) * rowH + 6;
+  let labels = '';
+  const fmt = n => String(Math.round(n * 10) / 10);
+  const weekLabel = w => { const [y, m, d] = w.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}); };
+  const last = weeks.length - 1;
+  let h = '';
+  weeks.forEach((w, i) => {
+    h += `<text x="${cw * i + cw / 2}" y="14" text-anchor="middle" font-size="11" fill="#94a3b8">${weekLabel(w.week)}${i === last ? '*' : ''}</text>`;
+  });
+  h += `<text x="${weeks.length * cw + avgW / 2}" y="14" text-anchor="middle" font-size="11" fill="#94a3b8">4-wk avg</text>`;
+  patterns.forEach(([p, label], r) => {
+    const y = top + r * rowH;
+    labels += `<text x="${labelW - 10}" y="${y + rowH / 2 + 4}" text-anchor="end" font-size="12" fill="#e2e8f0">${label}</text>`;
+    weeks.forEach((w, i) => {
+      const v = w.sets[p] || 0, x = cw * i, k = shade(v);
+      const title = `${label}, week of ${weekLabel(w.week)}${i === last ? ' (so far)' : ''}: ${fmt(v)} working sets`;
+      h += `<g><title>${title}</title><rect x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${rowH - 2}" rx="4" ` +
+        (v ? `fill="${PATTERN_RAMP[k]}"/>` : `fill="#151926" stroke="#2d3348"/>`);
+      if(v) h += `<text x="${x + cw / 2}" y="${y + rowH / 2 + 4}" text-anchor="middle" font-size="11" font-weight="600" fill="${k >= 5 ? '#0b0d14' : '#e2e8f0'}">${fmt(v)}</text>`;
+      h += '</g>';
+    });
+    h += `<text x="${weeks.length * cw + avgW / 2}" y="${y + rowH / 2 + 4}" text-anchor="middle" font-size="12" fill="#e2e8f0">${avg[p] == null ? '—' : avg[p].toFixed(1)}</text>`;
+  });
+  const ty = top + patterns.length * rowH;
+  h += `<line x1="0" y1="${ty + 2}" x2="${W - avgW}" y2="${ty + 2}" stroke="#2d3348"/>`;
+  labels += `<text x="${labelW - 10}" y="${ty + rowH / 2 + 6}" text-anchor="end" font-size="11" fill="#94a3b8">Total</text>`;
+  weeks.forEach((w, i) => {
+    const t = patterns.reduce((s, [p]) => s + (w.sets[p] || 0), 0);
+    if(t) h += `<text x="${cw * i + cw / 2}" y="${ty + rowH / 2 + 6}" text-anchor="middle" font-size="11" fill="#94a3b8">${fmt(t)}</text>`;
+  });
+  holder.innerHTML = `<div class="pgrid"><svg viewBox="0 0 ${labelW} ${H}" width="${labelW}" height="${H}">${labels}</svg>` +
+    `<div class="pgrid-scroll"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${h}</svg></div></div>`;
+  const scroller = holder.querySelector('.pgrid-scroll');
+  scroller.scrollLeft = scroller.scrollWidth;
+  scale.innerHTML = '<span>Sets:</span>' + PATTERN_RAMP.map((c, i) =>
+    `<span><span class="sdot-sq" style="background:${c}"></span>${step * i + 1}+</span>`).join('') +
+    '<span><span class="sdot-sq" style="background:#151926;border:1px solid #2d3348"></span>none</span>' +
+    '<span>* this week so far · 4-wk avg = the four weeks before it</span>' +
+    (skipped ? `<span>${skipped} log${skipped === 1 ? '' : 's'} not counted (no set count or unknown exercise)</span>` : '');
+}
+
+/* cardio's distance and time for the last eight weeks, newest first, with what each session was */
+function renderCardioChart(){
+  const weeks = Volume.weeklyCardio(HISTORY).slice(-8).reverse();
+  const weekLabel = w => { const [y, m, d] = w.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString(undefined, {month: 'short', day: 'numeric'}); };
+  document.getElementById('cardioEmpty').style.display = weeks.length ? 'none' : 'block';
+  document.getElementById('cardioTable').style.display = weeks.length ? '' : 'none';
+  document.getElementById('cardiotbody').innerHTML = weeks.map(w=>`<tr><td class="tm">${weekLabel(w.week)}</td>
+    <td>${w.sessions.length ? `${fmt(w.km)} km` : '—'}</td><td>${w.sessions.length ? Plan.formatDuration(w.seconds) : '—'}</td>
+    <td class="tm">${w.sessions.map(c=>esc(`${fmt(c.km)} km${c.note ? ` ${c.note}` : ''}`)).join(', ')}</td></tr>`).join('');
+}
+
+/* the Top Set and Volume cards: every line with something to plot, each with its own legend label.
+   Clicking labels picks the lines to show (chart-select.js); the pick lasts until the page reloads. */
+const CHART_VIEWS = {
+  top: {holder: 'chartHolderTop', legend: 'legendTop', yLabel: 'kg'},
+  vol: {holder: 'chartHolderVol', legend: 'legendVol', yLabel: 'kg × reps'},
+};
+let CHART_SERIES = {top: [], vol: []};
+const CHART_PICKED = {top: new Set(), vol: new Set()};
+
+function chartSeries(){
+  const logsOf = key => HISTORY.filter(h=>keyOf(h.exercise)===key);
+  const line = (key, label, color, valueFn, dash) => ({...seriesFrom(logsOf(key), color, valueFn), id: key, label, dash: !!dash});
+  const weight = h=>h.weight, volume = h=>h.volume;
+  /* one line per arm variant: the variant that existed first solid, the other dashed in the same colour */
+  const ARM_COLORS = {latpulldown:'#8b5cf6', invertedrow:'#ec4899', bicepcurl:'#06b6d4', shoulderfly:'#facc15', tricepext:'#f43f5e', chestfly:'#fb923c', frontsquat:'#22c55e'};
+  const armSeries = Object.entries(ARM_COLORS).flatMap(([base, color])=>[base, Movements.siblingOf(base)].map(key=>
+    line(key, `${Movements.familyName(key)}, ${Movements.limbLabel(key)} (kg)`, color, volume, key!==base)));
+  /* one line per exercise added from Settings (retired ones too: their stats are kept), coloured in turn */
+  const CUSTOM_COLORS = ['#14b8a6','#e879f9','#fde047','#93c5fd','#fca5a5','#c4b5fd','#5eead4','#fdba74'];
+  const customSeries = Movements.customKeys().map((key,i)=>
+    line(key, `${Movements.MOVEMENTS[key].name}${Movements.MOVEMENTS[key].retired ? ' (retired)' : ''} (kg)`, CUSTOM_COLORS[i % CUSTOM_COLORS.length], volume));
+  const drawn = list => list.filter(s=>s.pts.length);
+  return {
+    top: drawn([
+      line('pullup', 'Pull-up (added weight)', '#3b82f6', weight),
+      line('dip',    'Dip (added weight)',     '#f97316', weight),
+      line('squat',  'Squat (bar weight)',     '#10b981', weight),
+    ]),
+    vol: drawn([
+      line('pullup', 'Pull-up backoff (kg)', '#3b82f6', volume),
+      line('dip',    'Dip backoff (kg)',     '#f97316', volume),
+      line('squat',  'Squat backoff (kg)',   '#10b981', volume),
+      ...armSeries,
+      line('facepull', 'Face Pull (kg)', '#a3e635', volume),
+      ...customSeries,
+    ]),
+  };
+}
+/* one card's chart (its y-axis refits to the lines shown) and its legend */
+function drawLineCard(view){
+  const cfg = CHART_VIEWS[view], series = CHART_SERIES[view], picked = CHART_PICKED[view];
+  const shown = ChartSelect.visible(series, picked);
+  renderLineChart(document.getElementById(cfg.holder), shown, cfg.yLabel);
+  const anyPicked = series.some(s=>picked.has(s.id));
+  document.getElementById(cfg.legend).innerHTML = series.map(s=>{
+    const on = picked.has(s.id);
+    const swatch = s.dash ? `class="ldot ldash" style="border-color:${s.color}"` : `class="ldot" style="background:${s.color}"`;
+    return `<button class="lchip${on ? ' on' : anyPicked ? ' off' : ''}" aria-pressed="${shown.includes(s)}" onclick="pickSeries('${view}','${s.id}')"><span ${swatch}></span>${esc(s.label)}</button>`;
+  }).join('') + (series.length > 1
+    ? `<button class="pbtn lreset" onclick="resetChartView('${view}')"${anyPicked ? '' : ' disabled'}>Reset view</button>
+       <span class="tm">Tap a label to show only that line, and more to add theirs.</span>` : '');
+}
+function pickSeries(view, id){
+  /* a pick whose line has gone (its only log was undone) doesn't count */
+  const live = new Set(CHART_SERIES[view].filter(s=>CHART_PICKED[view].has(s.id)).map(s=>s.id));
+  CHART_PICKED[view] = ChartSelect.toggle(live, id);
+  drawLineCard(view);
+}
+function resetChartView(view){
+  CHART_PICKED[view] = new Set();
+  drawLineCard(view);
+}
+
+/* the Session Log card starts collapsed each time the page loads */
+function toggleSessionLog(){
+  const body = document.getElementById('logBody'), btn = document.getElementById('logToggle');
+  body.hidden = !body.hidden;
+  btn.textContent = body.hidden ? 'Expand' : 'Hide';
+  btn.setAttribute('aria-expanded', String(!body.hidden));
+}
+
+function renderChart(){
+  renderPatternGrid();
+  renderCardioChart();
+  CHART_SERIES = chartSeries();
+  Object.keys(CHART_VIEWS).forEach(drawLineCard);
+
+  const tbody = document.getElementById('logtbody');
+  const empty = document.getElementById('logempty');
+  const rows = HISTORY.map((h,i)=>({h,i})).reverse();
+  if(rows.length===0){ tbody.innerHTML=''; empty.style.display='block'; }
+  else {
+    empty.style.display='none';
+    tbody.innerHTML = rows.map(({h,i})=>{
+      const d = new Date(h.date);
+      const cls = h.outcome==='hold' ? 'tag-hold' : h.outcome==='double' ? 'tag-double' : 'tag-normal';
+      const key = keyOf(h.exercise);
+      const cardio = Movements.isCardio(key);
+      const label = cardio ? 'Done' : h.outcome==='hold' ? 'Hold' : h.outcome==='double' ? 'Double progression' : h.outcome==='once' ? 'Success 1 of 2' : 'Progressed';
+      const action = !key || i !== latestIndexFor(key) ? ''
+        : cardio
+        ? `<button class="delbtn" onclick="popLatest(${i})" title="Remove this most recent ${esc(h.exercise)} log">✕</button>`
+        : h.before
+        ? `<button class="delbtn" onclick="popLatest(${i})" title="Remove this most recent ${esc(h.exercise)} log and revert its working set to before it">✕</button>`
+        : `<button class="delbtn delbtn-off" onclick="popLatest(${i})" title="${esc(NO_UNDO)}">✕</button>`;
+      return `<tr><td class="tm">${d.toLocaleDateString()} ${d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</td><td>${esc(h.exercise)}</td><td>${esc(h.result)}</td><td class="${cls}">${label}</td><td>${action}</td></tr>`;
+    }).join('');
+  }
+  renderBodyweightCard();
+  applyReadonly();
+}
+
+/* ================= PEAK =================
+   Peak.plan per main lift (peak.js), toward the next competition in COMPETITIONS. Adding or removing a
+   competition is a commit like any log. */
+function addCompetition(){
+  const date = document.getElementById('compDate').value;
+  const name = document.getElementById('compName').value.replace(/[\r\n|]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ alert('Pick the competition date.'); return; }
+  if(date < localDate()){ alert('That date has passed.'); return; }
+  COMPETITIONS = COMPETITIONS.filter(c=>c.date!==date).concat({date, name}).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  saveState(`Add competition ${date}${name ? ` (${name})` : ''}`);
+  render();
+}
+function removeCompetition(date){
+  if(!confirm(`Remove the competition on ${date}?`)) return;
+  COMPETITIONS = COMPETITIONS.filter(c=>c.date!==date);
+  saveState(`Remove competition ${date}`);
+  render();
+}
+function renderPeakComp(comp){
+  const list = COMPETITIONS.filter(c=>c.date>=localDate()).map(c=>`<li>${esc(c.date)}${c.name ? ` · ${esc(c.name)}` : ''}${c===comp ? ' <span class="tm">(planning toward this)</span>' : ''}
+    <button class="tdel" title="Remove" onclick="removeCompetition('${c.date}')">✕</button></li>`).join('');
+  return `${list ? `<ul class="cl">${list}</ul>` : '<div class="tm">No competition set: showing estimates only.</div>'}
+    <div class="tarms" style="margin-top:10px">
+      <label>Date <input id="compDate" type="date" min="${localDate()}"></label>
+      <label>Name <input id="compName" class="tnote" type="text" maxlength="60" autocomplete="off" placeholder="optional"></label>
+      <button class="pbtn" onclick="addCompetition()">Add competition</button>
+    </div>`;
+}
+function renderPeakLift(key, comp, bw){
+  const belt = Plan.isAdded(key), rule = ruleOf(key), inc = rule.backoffRound || (belt ? 1.25 : 2.5);
+  const r = Peak.plan({history: HISTORY, keyOf, key, bw, belt, inc, today: localDate(), comp});
+  const name = esc(Movements.MOVEMENTS[key].name);
+  if(r.error) return `<div class="cc"><div class="ctitle">${name}</div><div class="tm">${esc(r.error)}</div></div>`;
+  const load = kg=>loadText(key, kg);
+  const t = r.top;
+  const head = `<div class="tdrow">Newest top set: <b>${load(t.load)} × ${t.reps}</b> ${t.rpe!=null ? `@ RPE ${t.rpe}` : `<span class="tm">(no RPE logged: read as RPE ${Peak.ASSUMED_RPE})</span>`} <span class="tm">· ${new Date(t.date).toLocaleDateString()}</span></div>
+    <div class="tdrow">Estimated 1RM today: <b>${load(r.maxNow)}</b>${belt ? ` <span class="tm">(${fmt(Math.round(r.e1rmNow*10)/10)} kg with bodyweight)</span>` : ''}</div>`;
+  if(!comp) return `<div class="cc"><div class="ctitle">${name}</div>${head}</div>`;
+  const rows = r.weeks.map(w=>`<tr${w.weeksOut===Peak.weeksOut(localDate(), comp.date) ? ' class="pk-now"' : ''}><td>${w.weeksOut ? `${w.weeksOut} wk out` : 'Comp week'}<div class="tm">${esc(w.start)}</div></td><td>${esc(w.phase)}<div class="tm">${esc(w.note)}</div></td>
+    <td>${w.top ? `${load(w.top.load)} × ${w.top.reps} @ RPE ${w.top.rpe}` : r.attempts.map(a=>`${a.label}: <b>${load(a.load)}</b>`).join('<br>')}</td>
+    <td>${w.top && w.backoff ? `${w.backoff.sets} × ${w.backoff.reps} @ ${load(w.backoffLoad)}` : '–'}</td></tr>`).join('');
+  return `<div class="cc"><div class="ctitle">${name}</div>${head}
+    <div class="tdrow">Projected 1RM on ${esc(comp.date)}: <b>${load(Peak.loadFor(r.e1rmComp, 1, bw, belt, inc))}</b> · attempts ${r.attempts.map(a=>`<b>${load(a.load)}</b>`).join(' → ')}</div>
+    <div class="settings-wrap"><table class="dt pk"><thead><tr><th>Week</th><th>Phase</th><th>Top set</th><th>Backoff</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+function renderPeak(){
+  const comp = Peak.nextComp(COMPETITIONS, localDate());
+  const bw = latestBw() ? latestBw().kg : null;
+  document.getElementById('peakComp').innerHTML = renderPeakComp(comp);
+  document.getElementById('peakLifts').innerHTML = Peak.LIFTS.map(k=>renderPeakLift(k, comp, bw)).join('');
+}
+
+function render(){
+  renderHeaderStats();
+  renderBwNudge();
+  document.getElementById('sgrid').innerHTML = Plan.DAYS.map((day,i)=>renderDay(day,i+1)).join('');
+  renderToday();
+  renderPeak();
+  applyReadonly();
+}
+
+/* ---------- bodyweight ----------
+   Rows live in progress.md's Bodyweight table, one per local calendar day. Logging the same day
+   again replaces that day's entry; each log or delete is its own commit. */
+const BW_REMIND_DEFAULT = 7;
+const BW_CLASS_LIMIT = 74;
+function localDate(d=new Date()){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+/* whole days between a YYYY-MM-DD and today, both as local dates */
+function daysSince(date){
+  const [y,m,d] = date.split('-').map(Number);
+  const then = new Date(y, m-1, d), now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((today - then) / 86400000);
+}
+function latestBw(){ return BODYWEIGHT.length ? BODYWEIGHT[BODYWEIGHT.length-1] : null; }
+function agoText(days){ return days<=0 ? 'today' : days===1 ? 'yesterday' : `${days} d ago`; }
+function bwHeaderText(){
+  const b = latestBw();
+  return b ? `${fmt(b.kg)} kg · ${agoText(daysSince(b.date))}` : 'not logged';
+}
+function getBwRemindDays(){
+  let v = null;
+  try{ v = localStorage.getItem('q2_bw_remind_days'); }catch(_){}
+  const n = Number(v);
+  return v !== null && v !== '' && Number.isInteger(n) && n >= 0 && n <= 90 ? n : BW_REMIND_DEFAULT;
+}
+function saveBwRemindDays(){
+  const n = Number(document.getElementById('bwRemindDays').value);
+  if(!Number.isInteger(n) || n < 0 || n > 90){ alert('Days must be a whole number from 0 to 90 (0 turns the reminder off).'); return; }
+  try{ localStorage.setItem('q2_bw_remind_days', String(n)); }
+  catch(_){ alert('This browser blocks storage, so the setting can\'t be kept (private browsing?).'); return; }
+  renderBwNudge();
+  showStatus('Bodyweight reminder: ' + (n ? `after ${n} day${n===1?'':'s'}` : 'off'));
+  setTimeout(()=>{ if(document.getElementById('savestatus').textContent.startsWith('Bodyweight reminder')) showStatus(readonlyNote(), READONLY); }, 3000);
+}
+/* non-blocking banner when bodyweight is overdue (or never logged); hidden when read-only */
+function renderBwNudge(){
+  const el = document.getElementById('bwnudge');
+  const days = getBwRemindDays();
+  const b = latestBw();
+  const since = b ? daysSince(b.date) : null;
+  if(READONLY || PROGRESS_SHA === null || !days || (b && since < days)){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  const msg = b ? `Bodyweight last logged ${agoText(since)} (${fmt(b.kg)} kg on ${esc(b.date)}).` : 'No bodyweight logged yet.';
+  el.innerHTML = `<span class="bwmsg">⚖ ${msg} Log today's?</span>
+    <span class="bwform"><input id="bwInputNudge" type="number" inputmode="decimal" step="0.05" min="20" max="300" placeholder="kg"
+      onkeydown="if(event.key==='Enter') logBodyweight('bwInputNudge')"><button class="logbtn bwbtn" onclick="logBodyweight('bwInputNudge')">Log</button></span>`;
+  el.style.display = 'flex';
+}
+function logBodyweight(inputId){
+  const input = document.getElementById(inputId);
+  const kg = round2(Number(input.value));
+  if(!input.value.trim() || !Number.isFinite(kg) || kg < 20 || kg > 300){ alert('Enter your bodyweight in kg (20–300).'); input.focus(); return; }
+  const date = localDate();
+  const prev = BODYWEIGHT.find(b=>b.date===date);
+  if(prev && prev.kg !== kg && !confirm(`Replace today's ${fmt(prev.kg)} kg with ${fmt(kg)} kg?`)) return;
+  BODYWEIGHT = BODYWEIGHT.filter(b=>b.date!==date).concat({date, kg}).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  input.value = '';
+  saveState(`Log bodyweight: ${fmt(kg)} kg`);
+  render();
+  renderBodyweightCard();
+  applyReadonly();
+}
+function deleteBodyweight(date){
+  const b = BODYWEIGHT.find(x=>x.date===date);
+  if(!b || !confirm(`Delete the ${fmt(b.kg)} kg bodyweight entry for ${date}?`)) return;
+  BODYWEIGHT = BODYWEIGHT.filter(x=>x.date!==date);
+  saveState(`Remove bodyweight ${date}: ${fmt(b.kg)} kg`);
+  render();
+  renderBodyweightCard();
+  applyReadonly();
+}
+function renderBodyweightCard(){
+  const holder = document.getElementById('chartHolderBw');
+  const tbody = document.getElementById('bwtbody');
+  if(!BODYWEIGHT.length){
+    holder.innerHTML = '<div class="emptychart">No bodyweight logged yet — log it above to start the trend.</div>';
+    tbody.innerHTML = '';
+    return;
+  }
+  /* local noon, so the point sits on its own calendar day in every time zone */
+  const pts = BODYWEIGHT.map(b=>{ const [y,m,d]=b.date.split('-').map(Number); return {t:new Date(y,m-1,d,12).getTime(), v:b.kg}; });
+  const limit = {color:'#ef4444', dots:false, pts:[{t:pts[0].t, v:BW_CLASS_LIMIT}, {t:pts[pts.length-1].t, v:BW_CLASS_LIMIT}]};
+  /* one entry: widen the limit line a day each side so it shows */
+  if(pts.length===1){ limit.pts[0].t -= 86400000; limit.pts[1].t += 86400000; }
+  renderLineChart(holder, [limit, {color:'#f59e0b', pts}], 'kg', false);
+  tbody.innerHTML = BODYWEIGHT.map((b,i)=>({b,i})).reverse().map(({b,i})=>{
+    const prev = BODYWEIGHT[i-1];
+    const diff = prev ? round2(b.kg - prev.kg) : null;
+    const change = diff==null ? '' : diff===0 ? '±0' : (diff>0?'+':'−') + fmt(Math.abs(diff)) + ' kg';
+    return `<tr><td class="tm">${esc(b.date)}</td><td>${fmt(b.kg)} kg</td><td class="tm">${change}</td>`
+      + `<td><button class="delbtn" onclick="deleteBodyweight('${esc(b.date)}')" title="Delete this entry">✕</button></td></tr>`;
+  }).join('');
+}
+
+/* render only once progress.md is loaded, so nothing is logged against default loads */
+loadProgress().then(render, ()=>{});
+</script>
+</body>
+</html>
