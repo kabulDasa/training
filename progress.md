@@ -1,6 +1,6 @@
 # Training progress
 
-Written by `H2-2026.html` through the GitHub API whenever a session is logged; each change is a commit
+Written by `Q1-2027.html` through the GitHub API whenever a session is logged; each change is a commit
 to this `data` branch (the site's code is on `main`). Hand edits are fine (keep the table layout):
 pull the `data` branch first; the page will ask to reload if it was open.
 
@@ -287,6 +287,7 @@ pull the `data` branch first; the page will ask to reload if it was open.
 | 2026-12-28T12:09:29.930Z | Front Squat | 2 × 20 @ 37.5 kg | hold | 37.5 | 1500 | 37.5 kg, 20 reps, 2 sets |
 | 2026-12-28T12:09:29.930Z | Dumbbell Row | 2 × 11 @ 22.5 kg | hold |  | 495 | 22.5 kg, 11 reps, 2 sets |
 | 2026-12-28T12:09:29.930Z | Bicep Curl (both arms) | 2 × 16 @ 25 kg | hold |  | 800 | 25 kg, 16 reps, 2 sets |
+| 2027-01-02T09:41:41.933Z | Complex A | 3 × 10 @ 20 kg | hold | 20 |  | 20 kg, 10 reps |
 
 ## Bodyweight
 
